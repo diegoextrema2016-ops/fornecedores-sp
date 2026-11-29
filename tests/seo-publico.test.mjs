@@ -122,5 +122,6 @@ test('página de entrada: divulga "Mais de 1000 fornecedores" e não cita 5.000'
   const { readFile } = await import('node:fs/promises');
   const html = await readFile(new URL('../apresentacao/index.html', import.meta.url), 'utf8');
   assert.ok(!/5\.?000/.test(html), 'a página de entrada não pode citar 5.000 fornecedores');
-  assert.equal((html.match(/Mais de 1000 fornecedores/g) || []).length, 4, 'texto, meta description, Open Graph e dados estruturados');
+  assert.equal((html.match(/Mais de 1000 fornecedores/g) || []).length, 3, "meta description, Open Graph e dados estruturados");
+  assert.match(html, /Mais de 1000 lojas e distribuidores/, "o texto principal também traz o número");
 });
