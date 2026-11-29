@@ -107,6 +107,7 @@ async function main() {
   await mkdir(join(OUT, 'apresentacao'), { recursive: true });
   await cp(join(ROOT, 'apresentacao', 'landing.css'), join(OUT, 'apresentacao', 'landing.css'));
   await cp(join(ROOT, 'apresentacao', 'landing.js'), join(OUT, 'apresentacao', 'landing.js'));
+  await cp(join(ROOT, 'apresentacao', 'pixel.js'), join(OUT, 'apresentacao', 'pixel.js'));
   await cp(join(ROOT, 'apresentacao', 'index.html'), join(OUT, 'index.html'));
 
   const categories = data.categories.filter((c) => c.status !== 'inactive');
