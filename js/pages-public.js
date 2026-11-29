@@ -167,33 +167,43 @@ export function home() {
     title: 'Fornecedores de SP | Brás, Moda, Tênis e Eletrônicos',
     description: 'Encontre fornecedores de atacado em São Paulo, Brás e 25 de Março. Explore lojas de roupas, moda feminina, tênis, eletrônicos e muito mais.',
     html: `
-    <section class="hero">
+    <section class="hero hero-v2">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Atacado em São Paulo · 25 de Março, Brás, Pari e Bom Retiro</p>
-          <h1>Encontre fornecedores para o seu negócio.</h1>
+          <h1>Encontre fornecedores para o <span class="accent">seu negócio.</span></h1>
           <p class="lead">Descubra lojas e distribuidores de atacado nos principais polos comerciais de São Paulo.</p>
-          <form class="search-hero" role="search" data-search-form data-target="/fornecedores">
+          <form class="search-hero" role="search" action="/fornecedores" data-search-form data-target="/fornecedores">
             <label class="sr-only" for="hero-q">Buscar</label>
-            <span class="search-icon" aria-hidden="true">${icon.search}</span>
+            <span class="search-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span>
             <input id="hero-q" name="q" type="search" placeholder="Busque produto, fornecedor ou categoria" autocomplete="off">
-            <button class="btn btn-primary" type="submit">Buscar ${svg('arrow', 16)}</button>
+            <button class="btn btn-primary" type="submit">Buscar <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></button>
           </form>
           <div class="hero-tools">
             <div class="chips" aria-label="Pesquisas populares" data-populares>
               <span class="muted small">Populares:</span>
-              ${popular.map(chipPopular).join('')}
+              <a class="chip" href="/fornecedores?q=Eletr%C3%B4nicos&amp;origem=popular">Eletrônicos</a><a class="chip" href="/fornecedores?q=Moda%20feminina&amp;origem=popular">Moda feminina</a><a class="chip" href="/fornecedores?q=T%C3%AAnis&amp;origem=popular">Tênis</a><a class="chip" href="/fornecedores?q=Acess%C3%B3rios&amp;origem=popular">Acessórios</a><a class="chip" href="/fornecedores?q=Perfumes&amp;origem=popular">Perfumes</a>
             </div>
           </div>
-          <div class="hero-actions">
-            <a class="btn btn-ghost-light btn-lg" href="/categorias">Explorar categorias</a>
-            ${blurred
-              ? '<a class="btn btn-primary btn-lg" href="/planos">Ver planos de acesso</a>'
-              : '<a class="btn btn-primary btn-lg" href="/fornecedores">Ver todos os fornecedores</a>'}
-          </div>
+          <p class="hero-more">Prefere navegar? <a href="/categorias">Explore todas as categorias <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></p>
         </div>
-        <aside class="hero-visual" aria-label="Categorias em destaque">
-          <p class="hero-note">${icon.lock}<span>Contatos, WhatsApp e endereços completos são exclusivos para assinantes.</span></p>
+
+        <aside class="hero-panel" aria-label="Polos comerciais e acesso">
+          <img class="hero-mascote" src="/img/landing/logo-fornecedores-spzin.webp" alt="Fornecedores de SP" width="2172" height="724" decoding="async">
+          <div class="hero-panel-head">
+            <h2>Navegue por polo</h2>
+            <span><strong>+1000</strong> fornecedores</span>
+          </div>
+          <ul class="hero-polos">
+            <li><a href="/regiao/25-de-marco">25 de Março <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+            <li><a href="/regiao/bras">Brás <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+            <li><a href="/regiao/pari">Pari <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+            <li><a href="/regiao/bom-retiro">Bom Retiro <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+          </ul>
+          <div class="hero-unlock">
+            <p><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Contatos, WhatsApp e endereços completos são exclusivos para assinantes.</span></p>
+            <a class="btn btn-primary" href="/planos">Ver planos</a>
+          </div>
         </aside>
       </div>
     </section>

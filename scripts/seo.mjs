@@ -185,24 +185,46 @@ export function homePage({ categories, regions }) {
   const regLinks = regions.map((r) => `<li><a href="/regiao/${esc(r.slug)}">${esc(r.name)}</a></li>`).join('');
   // Mesma ordem e mesmo texto da home do app (js/pages-public.js): hero, banners, categorias.
   // Assim a troca da versão pré-gerada para o app não mexe no topo da página (banner não pula nem muda).
-  const mosaico = categories.slice(0, 6).map((c) => `<a class="mosaic-tile" href="/categorias/${esc(c.slug)}"><span class="mosaic-ico" aria-hidden="true">${iconeDaCategoria(c.slug, 20)}</span><strong>${esc(c.name)}</strong><span class="mosaic-go" aria-hidden="true">${svgSeta()}</span></a>`).join('');
   // Mesma ordem e mesmo texto da home do app (js/pages-public.js): hero, banners, categorias.
   // Assim a troca da versão pré-gerada para o app não mexe no topo da página (banner não pula nem muda).
   const main = `
-  <section class="hero">
+  <section class="hero hero-v2">
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Atacado em São Paulo · 25 de Março, Brás, Pari e Bom Retiro</p>
-        <h1>Encontre fornecedores de atacado em São Paulo</h1>
-        <p class="lead">Compare lojas e distribuidores por categoria, subcategoria e bairro. Veja tipo de venda e pedido mínimo antes de falar com cada um.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ghost-light btn-lg" href="/categorias">Explorar categorias</a>
-          <a class="btn btn-primary btn-lg" href="/planos">Ver planos de acesso</a>
+        <h1>Encontre fornecedores para o <span class="accent">seu negócio.</span></h1>
+        <p class="lead">Descubra lojas e distribuidores de atacado nos principais polos comerciais de São Paulo.</p>
+        <form class="search-hero" role="search" action="/fornecedores" data-search-form data-target="/fornecedores">
+          <label class="sr-only" for="hero-q">Buscar</label>
+          <span class="search-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span>
+          <input id="hero-q" name="q" type="search" placeholder="Busque produto, fornecedor ou categoria" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Buscar <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></button>
+        </form>
+        <div class="hero-tools">
+          <div class="chips" aria-label="Pesquisas populares" data-populares>
+            <span class="muted small">Populares:</span>
+            <a class="chip" href="/fornecedores?q=Eletr%C3%B4nicos&amp;origem=popular">Eletrônicos</a><a class="chip" href="/fornecedores?q=Moda%20feminina&amp;origem=popular">Moda feminina</a><a class="chip" href="/fornecedores?q=T%C3%AAnis&amp;origem=popular">Tênis</a><a class="chip" href="/fornecedores?q=Acess%C3%B3rios&amp;origem=popular">Acessórios</a><a class="chip" href="/fornecedores?q=Perfumes&amp;origem=popular">Perfumes</a>
+          </div>
         </div>
-        <p class="small muted">O catálogo de fornecedores é exclusivo para assinantes.</p>
+        <p class="hero-more">Prefere navegar? <a href="/categorias">Explore todas as categorias <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></p>
       </div>
-      <aside class="hero-visual" aria-label="Categorias em destaque">
-        <div class="hero-mosaic">${mosaico}</div>
+
+      <aside class="hero-panel" aria-label="Polos comerciais e acesso">
+        <img class="hero-mascote" src="/img/landing/logo-fornecedores-spzin.webp" alt="Fornecedores de SP" width="2172" height="724" decoding="async">
+        <div class="hero-panel-head">
+          <h2>Navegue por polo</h2>
+          <span><strong>+1000</strong> fornecedores</span>
+        </div>
+        <ul class="hero-polos">
+          <li><a href="/regiao/25-de-marco">25 de Março <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/regiao/bras">Brás <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/regiao/pari">Pari <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+          <li><a href="/regiao/bom-retiro">Bom Retiro <svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+        </ul>
+        <div class="hero-unlock">
+          <p><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Contatos, WhatsApp e endereços completos são exclusivos para assinantes.</span></p>
+          <a class="btn btn-primary" href="/planos">Ver planos</a>
+        </div>
       </aside>
     </div>
   </section>
