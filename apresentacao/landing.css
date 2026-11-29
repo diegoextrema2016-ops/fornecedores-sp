@@ -403,3 +403,19 @@ p { text-wrap: pretty; }
   .lojista .botao { width: 100%; }
   .rodape__inner { grid-template-columns: 1fr; }
 }
+
+/* Aviso de cookies (js/consentimento.js) na página de entrada */
+.aviso-cookies { position: fixed; left: 0; right: 0; bottom: 0; z-index: 140; background: #fff; border-top: 1px solid var(--linha); box-shadow: 0 -8px 24px -12px rgba(20, 30, 70, .18); padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; font-family: var(--texto); }
+.aviso-cookies-titulo { margin: 0 0 2px; font-family: var(--display); font-weight: 700; font-size: .95rem; color: var(--tinta); }
+.aviso-cookies-texto p:not(.aviso-cookies-titulo) { margin: 0; font-size: .82rem; line-height: 1.45; color: var(--cinza); }
+.aviso-cookies-texto a { color: var(--azul); text-decoration: underline; text-underline-offset: 2px; }
+.aviso-cookies-acoes { display: flex; gap: 8px; }
+.aviso-cookies-acoes .btn { flex: 1; min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-weight: 650; font-size: .88rem; cursor: pointer; border: 1px solid transparent; }
+.aviso-cookies-acoes .btn-primary { background: var(--azul); color: #fff; }
+.aviso-cookies-acoes .btn-ghost { background: #fff; color: var(--tinta-2); border-color: var(--linha); }
+@media (min-width: 681px) {
+  .aviso-cookies { flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 32px; }
+  .aviso-cookies-texto { flex: 1; max-width: 760px; }
+  .aviso-cookies-acoes { width: auto; }
+  .aviso-cookies-acoes .btn { flex: none; }
+}
