@@ -83,7 +83,7 @@ export function iconeDaCategoria(slug = '', size = 22) {
 
 // Marca: símbolo em azul com alfinete (encontrar fornecedores no mapa) e o nome.
 export function marca() {
-  return `<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" focusable="false"><path d="M16 4.5c-4.9 0-8.8 3.8-8.8 8.7 0 6.2 8.8 14.3 8.8 14.3s8.8-8.1 8.8-14.3c0-4.9-3.9-8.7-8.8-8.7z" fill="#fff"/><circle cx="16" cy="13" r="3.4" fill="#2457f5"/><circle cx="24.5" cy="6.5" r="2.6" fill="#22d3ee"/></svg></span>`;
+  return `<span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" focusable="false"><path d="M16 4.5c-4.9 0-8.8 3.8-8.8 8.7 0 6.2 8.8 14.3 8.8 14.3s8.8-8.1 8.8-14.3c0-4.9-3.9-8.7-8.8-8.7z" fill="#fff"/><circle cx="16" cy="13" r="3.4" fill="#2563eb"/><circle cx="24.5" cy="6.5" r="2.6" fill="#22d3ee"/></svg></span>`;
 }
 
 const link = (href, texto, ativo = false, classe = '') => `<a class="${[ativo ? 'is-active' : '', classe].filter(Boolean).join(' ')}" href="${esc(href)}">${esc(texto)}</a>`;

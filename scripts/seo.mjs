@@ -25,7 +25,7 @@ export const SHARED_HEAD_LINKS = `<link rel="preconnect" href="https://fonts.goo
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   ${SUPABASE_HOST ? `<link rel="preconnect" href="${SUPABASE_HOST}" crossorigin>` : ''}
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/css/styles.css">
   ${APP_MODULES.map((m) => `<link rel="modulepreload" href="/js/${m}.js">`).join('\n  ')}`;
 
@@ -120,7 +120,7 @@ export function documentHtml({ title, description, path, noindex = false, jsonld
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="robots" content="${noindex ? 'noindex, nofollow' : 'index, follow'}">
-  <meta name="theme-color" content="#2457f5">
+  <meta name="theme-color" content="#2563eb">
   <link rel="canonical" href="${esc(canonical)}">
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:locale" content="pt_BR">
