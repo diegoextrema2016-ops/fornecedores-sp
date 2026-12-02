@@ -60,7 +60,6 @@ export function adminLayout(active, title, body) {
   confereNaoLidas();
   const link = (href, key, label, icone) => `<a class="${active === key ? 'is-active' : ''}" href="${href}">${ico(icone, 18)}<span>${label}</span></a>`;
   const pending = store.suppliers.list({ status: 'pending' }).length;
-  const payPending = store.subscriptions.adminList().filter((s) => s.status === 'pending').length;
   return {
     title: `${title} | Painel | ${SITE.shortName}`,
     description: 'Painel administrativo.',
@@ -78,7 +77,7 @@ export function adminLayout(active, title, body) {
         ${link('/admin/categorias', 'categories', 'Categorias', 'grid')}
         ${link('/admin/regioes', 'regions', 'Bairros e cidades', 'map')}
         <span class="admin-group">Financeiro e acesso</span>
-        ${link('/admin/pagamentos', 'payments', `Pagamentos${payPending ? ` (${payPending})` : ''}`, 'wallet')}
+        ${link('/admin/pagamentos', 'payments', 'Pagamentos', 'wallet')}
         ${link('/admin/usuarios', 'users', 'Usuários', 'users')}
         ${link('/admin/migracao', 'backup', 'Backup e migração', 'tag')}
         <a class="admin-exit" href="/sair">${ico('logout', 18)}<span>Sair</span></a>
