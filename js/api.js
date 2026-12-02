@@ -205,6 +205,11 @@ export const api = {
     return (linhas || []).map((r) => r.termo);
   },
 
+  // ----- Visitas à página inicial (migração 023): resumo só para o administrador -----
+  async visitasHomeResumo() {
+    return check(await sb.rpc('visitas_home_resumo'));
+  },
+
   // ----- Contato: o envio é público; ler, marcar e excluir é só do administrador (migração 018) -----
   async enviaContato({ nome, email, assunto, mensagem, site = '' }) {
     check(await sb.rpc('envia_mensagem_contato', { p_nome: nome, p_email: email, p_assunto: assunto, p_mensagem: mensagem, p_site: site }));
