@@ -7,7 +7,6 @@
 //  - Única exceção: os favoritos de quem ainda não tem conta ficam neste navegador (preferência, não dado de negócio).
 //    Ao entrar na conta, são copiados para o banco.
 import { api, AUTH_REDIRECT } from './api.js';
-import { PLANS } from './config.js';
 import { slugify } from './utils.js';
 import * as M from './mapping.js';
 import { instagramKey, phoneKey } from './extract.js';
@@ -533,32 +532,7 @@ const subscriptions = {
   adminList() {
     return state.allSubscriptions.slice();
   },
-  // Confirma o Pix recebido: ativa a assinatura pelo prazo do plano.
-  // Se o cliente já tinha uma assinatura válida, o prazo começa quando ela termina.
-  async confirmPix(id) {
-    const sub = state.allSubscriptions.find((s) => s.id === id);
-    if (!sub) throw new Error('Pedido não encontrado. Atualize a página e tente de novo.');
-    const plan = PLANS.find((p) => p.id === sub.planId) || PLANS[0];
-    const now = new Date();
-    const current = state.allSubscriptions
-      .filter((s) => s.userId === sub.userId && s.id !== id && s.status === 'active' && new Date(s.expiresAt) > now)
-      .sort((a, b) => new Date(b.expiresAt) - new Date(a.expiresAt))[0];
-    const term = M.renewalWindow(now, plan.days, current?.expiresAt);
-    const fields = {
-      status: 'active',
-      startsAt: term.startsAt,
-      expiresAt: term.expiresAt,
-      paymentNote: `Pix conferido pelo administrador em ${now.toLocaleDateString('pt-BR')}`,
-    };
-    await api.updateSubscription(id, {
-      status: fields.status,
-      starts_at: fields.startsAt,
-      expires_at: fields.expiresAt,
-      payment_note: fields.paymentNote,
-    });
-    patchSubscription(id, fields);
-  },
-  // Recusa um pedido pendente ou cancela uma assinatura ativa. Não apaga o registro.
+  // Cancela uma assinatura ativa. Não apaga o registro.
   async cancel(id, reason) {
     const note = reason || 'Cancelada pelo administrador';
     await api.updateSubscription(id, { status: 'cancelled', payment_note: note });
