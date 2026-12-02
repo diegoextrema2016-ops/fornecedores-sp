@@ -1079,3 +1079,22 @@ html { background: var(--papel-2); }
       .hero-polos a { padding: .75rem; font-size: .9rem; }
     }
   
+
+/* ---------- Avisos de novos fornecedores (sino no cabeçalho) ---------- */
+.avisos { position: relative; }
+.avisos-botao { position: relative; }
+.avisos-contador { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--primary); color: #fff; font-size: .7rem; font-weight: 700; line-height: 18px; text-align: center; }
+.avisos-painel { position: absolute; top: calc(100% + 10px); right: 0; width: min(340px, 90vw); z-index: 60; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; }
+.avisos-painel[hidden] { display: none; }
+.avisos-cabeca { padding: .85rem 1rem; border-bottom: 1px solid var(--border); }
+.avisos-lista { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.avisos-lista li + li { border-top: 1px solid var(--border); }
+.avisos-lista a { display: flex; flex-direction: column; gap: .15rem; padding: .8rem 1rem; color: var(--text); }
+.avisos-lista a:hover { background: var(--primary-50); text-decoration: none; }
+.avisos-lista strong { font-size: .92rem; }
+.avisos-lista span { font-size: .85rem; color: var(--muted); }
+.avisos-lista li.nao-lido a { background: var(--primary-50); }
+.avisos-vazio { margin: 0; padding: 1rem; color: var(--muted); font-size: .9rem; }
+.avisos-rodape { padding: .75rem 1rem; border-top: 1px solid var(--border); }
+.check-aviso { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--text-2); }
+.check-aviso input { margin-top: .25rem; }

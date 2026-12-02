@@ -83,6 +83,7 @@ export function registerPage() {
         <div class="field"><label for="r-pass">Senha (mínimo 8 caracteres)</label><input id="r-pass" name="password" type="password" required autocomplete="new-password"><span class="field-error" id="err-password" role="alert"></span></div>
         <div class="field"><label for="r-conf">Confirmar senha</label><input id="r-conf" name="confirm" type="password" required autocomplete="new-password"><span class="field-error" id="err-confirm" role="alert"></span></div>
         <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
+        <label class="check-aviso"><input type="checkbox" name="news_opt_in"> <span>Quero receber avisos de novos fornecedores por e-mail e no site. Posso desativar quando quiser.</span></label>
         <p class="small muted">Enviaremos um e-mail para confirmar o endereço. Não use uma senha que você usa em outros sites.</p>
       </form>`,
     })}`,
@@ -96,7 +97,7 @@ export function registerPage() {
         const button = form.querySelector('button[type="submit"]');
         button.disabled = true;
         try {
-          const { needsConfirmation } = await store.auth.signUp({ name: values.name, email: values.email, password: values.password });
+          const { needsConfirmation } = await store.auth.signUp({ name: values.name, email: values.email, password: values.password, newsOptIn: values.news_opt_in === 'on' });
           if (needsConfirmation) {
             root.querySelector('#register-area').innerHTML = `
               <div class="card success">

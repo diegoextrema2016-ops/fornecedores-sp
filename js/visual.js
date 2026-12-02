@@ -118,6 +118,7 @@ export function headerHtml({ session = null, route = '', pularConteudo = true } 
         </div>
       </nav>
       <div class="header-actions">
+        <span class="avisos-sino" data-avisos-sino></span>
         ${contaAcoes}
         <a class="btn btn-primary btn-sm btn-cadastro hide-sm" href="/cadastro">Cadastrar fornecedor ${icon('arrow', 16)}</a>
         <button class="icon-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">${icon('menu', 22)}</button>

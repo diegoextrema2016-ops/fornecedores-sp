@@ -68,16 +68,45 @@ export const api = {
   },
 
   // ----- Autenticação -----
-  async signUp({ name, email, password, redirectTo }) {
+  async signUp({ name, email, password, redirectTo, newsOptIn = false }) {
     const { data, error } = await sb.auth.signUp({
       email,
       password,
-      options: { data: { name }, emailRedirectTo: redirectTo },
+      options: { data: { name, news_opt_in: Boolean(newsOptIn) }, emailRedirectTo: redirectTo },
     });
     if (error) throw error;
     // Com confirmação de e-mail ligada, o Supabase não devolve sessão até o clique no link.
     return { needsConfirmation: !data.session };
   },
+  // ----- Avisos de novos fornecedores -----
+  // Envio por e-mail: o servidor confere se quem chama é administrador e manda só para quem aceitou.
+  async enviarAvisosFornecedor(supplierId) {
+    const { data } = await sb.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) return null;
+    const r = await fetch('/api/avisos/enviar', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ supplierId }),
+    });
+    return r.ok ? r.json() : null;
+  },
+  async listarAvisos() {
+    return check(await sb.from('notifications').select('id,title,body,link,created_at,read_at').order('created_at', { ascending: false }).limit(30));
+  },
+  async marcarAvisosLidos() {
+    return check(await sb.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null));
+  },
+  async definirAvisosPorEmail(valor) {
+    const { data } = await sb.auth.getUser();
+    const id = data?.user?.id;
+    if (!id) throw new Error('Entre na sua conta.');
+    return check(await sb.from('profiles').update({ news_opt_in: valor, news_opt_in_at: valor ? new Date().toISOString() : null }).eq('id', id));
+  },
+  async lerOptInDeAvisos(userId) {
+    return check(await sb.from('profiles').select('news_opt_in').eq('id', userId).maybeSingle());
+  },
+
   async signIn(email, password) {
     check(await sb.auth.signInWithPassword({ email, password }));
   },
