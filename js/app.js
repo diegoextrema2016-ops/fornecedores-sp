@@ -15,6 +15,7 @@ import { openPaywall } from './paywall.js';
 import { go, currentLocation, normalizeTarget } from './nav.js';
 import { limpaDestino, ROTA_DE_ENTRADA } from './retorno.js';
 import { iniciaRastreamento, paginaVista } from './rastreamento.js';
+import { iniciaAvisosNoSite } from './avisos.js';
 import { mostraAvisoDeCookies } from './consentimento.js';
 
 // Páginas que não devem aparecer no Google (também marcadas no HTML gerado pelo build).
@@ -338,6 +339,7 @@ document.addEventListener('click', (ev) => {
 window.addEventListener('popstate', render);
 
 migrateLegacyHash();
+iniciaAvisosNoSite();
 // Meta Pixel: só carrega com ID configurado e consentimento (ver js/rastreamento.js).
 iniciaRastreamento();
 mostraAvisoDeCookies();

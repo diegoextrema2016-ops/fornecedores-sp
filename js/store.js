@@ -170,10 +170,10 @@ async function doRefresh() {
 
 // ---------- Autenticação ----------
 const auth = {
-  async signUp({ name, email, password }) {
+  async signUp({ name, email, password, newsOptIn = false }) {
     lastRefreshAt = 0;
     try {
-      return await api.signUp({ name: name.trim(), email: email.trim().toLowerCase(), password, redirectTo: AUTH_REDIRECT.signup() });
+      return await api.signUp({ name: name.trim(), email: email.trim().toLowerCase(), password, newsOptIn, redirectTo: AUTH_REDIRECT.signup() });
     } catch (err) {
       throw new Error(M.authErrorMessage(err));
     }
@@ -332,7 +332,11 @@ const suppliers = {
   },
   save: saveSupplier,
   setStatus(id, status) {
-    return patchSupplier(id, { status });
+    return patchSupplier(id, { status }).then((resultado) => {
+      // Aprovado agora: manda o aviso por e-mail. Falha aqui não desfaz a aprovação (o aviso continua pendente).
+      if (status === 'approved' && id) api.enviarAvisosFornecedor(id).catch(() => {});
+      return resultado;
+    });
   },
   setCategory(id, slug) {
     return patchSupplier(id, { category: slug });

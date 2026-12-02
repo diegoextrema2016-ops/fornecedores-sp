@@ -17,7 +17,7 @@ export const RESTRICTED_CATEGORY_SLUGS = ['vapers-e-acessorios'];
 // A lista é exatamente o que js/app.js importa de forma fixa (direta ou indiretamente). O painel administrativo
 // e os módulos que só ele usa (pages-admin, import, backup) ficam de fora: são baixados só pelo administrador.
 // tests/carga.test.mjs confere a lista contra os arquivos.
-export const APP_MODULES = ['access', 'api', 'app', 'assinatura', 'auth-return', 'config', 'contato', 'conteudo', 'data',
+export const APP_MODULES = ['access', 'api', 'app', 'assinatura', 'auth-return', 'avisos', 'config', 'contato', 'conteudo', 'data',
   'descricao', 'extract', 'forms', 'imagens', 'mapping', 'nav', 'pagamento', 'pages-account', 'pages-auth',
   'pages-public', 'paywall', 'rastreamento', 'consentimento', 'retorno', 'search', 'store', 'ui', 'utils', 'visual'];
 const SUPABASE_HOST = (() => { try { return new URL(SUPABASE.url).origin; } catch { return ''; } })();
