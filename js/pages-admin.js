@@ -109,6 +109,16 @@ export function adminDashboard() {
       ${stat('Cadastros pendentes', pending.length)}
       ${stat('Fornecedores aprovados', approved.length)}
     </div>
+    <section class="card" data-visitas-home>
+      <h2>Visitas à página inicial</h2>
+      <p class="muted small">Cada carregamento da página inicial (/). Conta todos os acessos, sem identificar pessoas.</p>
+      <div class="stats">
+        <div class="stat card"><span class="muted small">Hoje</span><strong data-visitas="hoje">…</strong></div>
+        <div class="stat card"><span class="muted small">Últimos 7 dias</span><strong data-visitas="sete_dias">…</strong></div>
+        <div class="stat card"><span class="muted small">Últimos 30 dias</span><strong data-visitas="trinta_dias">…</strong></div>
+      </div>
+      <div data-visitas="dias"><p class="muted small">Carregando…</p></div>
+    </section>
     <div class="admin-cols">
       <section class="card">
         <h2>Cadastros recentes</h2>
@@ -122,6 +132,34 @@ export function adminDashboard() {
           : '<p class="muted">Sem dados ainda.</p>'}
       </section>
     </div>`);
+}
+
+// Preenche o resumo de visitas da página inicial, que vem do banco depois que a tela aparece.
+export function mountAdminDashboard(root) {
+  const area = root.querySelector('[data-visitas-home]');
+  if (!area) return;
+  const preenche = (resumo) => {
+    for (const chave of ['hoje', 'sete_dias', 'trinta_dias']) {
+      const el = area.querySelector(`[data-visitas="${chave}"]`);
+      if (el) el.textContent = formatCount(resumo?.[chave] || 0);
+    }
+    const lista = area.querySelector('[data-visitas="dias"]');
+    const dias = resumo?.dias || [];
+    if (lista) {
+      lista.innerHTML = dias.length
+        ? `<table class="table"><thead><tr><th>Dia</th><th>Visitas</th></tr></thead><tbody>${dias.map((d) => {
+            const [ano, mes, dia] = String(d.dia).split('-');
+            return `<tr><td>${e(dia)}/${e(mes)}/${e(ano)}</td><td>${formatCount(d.total)}</td></tr>`;
+          }).join('')}</tbody></table>`
+        : '<p class="muted">Nenhuma visita registrada nos últimos 30 dias.</p>';
+    }
+  };
+  api.visitasHomeResumo()
+    .then(preenche)
+    .catch(() => {
+      const lista = area.querySelector('[data-visitas="dias"]');
+      if (lista) lista.innerHTML = '<p class="muted">Não foi possível carregar as visitas agora. Atualize a página.</p>';
+    });
 }
 
 // ---------- Lista de fornecedores (também usada para "Pendentes") ----------

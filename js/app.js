@@ -64,7 +64,7 @@ const routes = [
   [/^\/termos$/, () => pub.termsPage()],
 
   // Painel administrativo: exige sessão de administrador.
-  [/^\/admin$/, () => adm.adminDashboard(), { admin: true }],
+  [/^\/admin$/, () => withMount(adm.adminDashboard(), (r) => adm.mountAdminDashboard(r)), { admin: true }],
   [/^\/admin\/pendentes$/, (_p, q) => withMount(adm.adminSuppliers(q, { preset: 'pending' }), (r) => adm.mountAdminSuppliers(r, renderLocal)), { admin: true }],
   [/^\/admin\/fornecedores$/, (_p, q) => withMount(adm.adminSuppliers(q), (r) => adm.mountAdminSuppliers(r, renderLocal)), { admin: true }],
   [/^\/admin\/novo$/, () => withMount(adm.adminSupplierForm(null), (r) => adm.mountAdminSupplierForm(r, null)), { admin: true }],
