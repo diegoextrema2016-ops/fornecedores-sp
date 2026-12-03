@@ -82,6 +82,51 @@ export const GUIAS = [
     ],
     related: { categorias: true, regioes: ['bras'] },
   },
+  {
+    slug: 'como-encontrar-fornecedores-na-25-de-marco',
+    title: 'Como encontrar fornecedores na 25 de Março | Guia de atacado SP',
+    description: 'Guia para comprar no atacado na Rua 25 de Março: o que procurar, como comparar fornecedores e cuidados antes de fechar o pedido.',
+    h1: 'Como encontrar fornecedores na 25 de Março',
+    intro: 'A Rua 25 de Março reúne lojas de produtos variados para revenda, de roupas e acessórios a utilidades e decoração. Encontrar bons fornecedores ali exige método, porque nem toda loja tem o mesmo cuidado no atendimento e nas condições de venda.',
+    sections: [
+      { h2: 'Antes de sair de casa', paragraphs: ['Liste os produtos que você quer comprar, o público da sua loja e o valor que pretende investir. Com essa lista pronta, você entra nas lojas com perguntas específicas e não perde tempo com itens que não combinam com o seu negócio.'] },
+      { h2: 'Combine a visita com a pesquisa online', paragraphs: ['Pesquise as categorias antes de ir e veja quais fornecedores trabalham com o seu segmento. Chegar com uma lista curta facilita a comparação e reduz a chance de comprar por impulso.'] },
+      { h2: 'Observe a loja e o atendimento', list: ['Se a loja informa endereço, telefone e canais de contato.', 'Se o atendente explica as condições de venda sem rodeios.', 'Se as peças têm etiqueta e preço visíveis.', 'Se o pedido mínimo fica claro antes de você escolher.'] },
+      { h2: 'Compare as condições por escrito', paragraphs: ['Peça que prazo, forma de pagamento, política de troca e custo de frete fiquem registrados em nota ou em mensagem. Assim você tem como cobrar o que foi combinado se algo mudar na entrega.'] },
+      { h2: 'Cuidado com pressão e pagamento antecipado', paragraphs: ['Desconfie de vendedores que pressionam para fechar na hora ou pedem o pagamento total antes de você ver a mercadoria. Quando possível, prefira formas de pagamento que deixem registro da compra.'] },
+    ],
+    related: { categorias: true, regioes: ['25-de-marco', 'santa-ifigenia', 'bras'] },
+  },
+  {
+    slug: 'como-encontrar-fornecedor-de-roupa-infantil',
+    title: 'Como encontrar fornecedor de roupa infantil | Guia de atacado SP',
+    description: 'Como escolher fornecedores de roupa infantil para revenda: grade de tamanhos, qualidade das costuras, reposição e condições de compra.',
+    h1: 'Como encontrar fornecedor de roupa infantil',
+    intro: 'Roupa infantil tem um ritmo de compra próprio: os tamanhos mudam com frequência e a qualidade pesa muito na decisão de quem compra. Um bom fornecedor precisa acompanhar esse ritmo e entregar peças que se mantêm bem depois de lavadas.',
+    sections: [
+      { h2: 'Confira a grade de tamanhos', paragraphs: ['Peça a grade de cada modelo e confirme se a loja vende a grade completa ou apenas alguns tamanhos. Sem essa informação, você pode ficar com um tamanho parado no estoque enquanto os outros acabam.'] },
+      { h2: 'Avalie o tecido e as costuras', paragraphs: ['Peças infantis precisam de tecido confortável e costuras firmes. Veja as amostras, teste as costuras e observe o acabamento de botões, zíperes e estampas antes de fechar o pedido.'] },
+      { h2: 'Pense na reposição', paragraphs: ['Pergunte se os modelos se repetem nas próximas temporadas. Um fornecedor que mantém a coleção facilita a reposição e ajuda você a atender os clientes que já compraram.'] },
+      { h2: 'Entenda as condições de compra', list: ['Pedido mínimo por modelo ou por valor.', 'Prazo de entrega e custo do frete.', 'Política de troca para peças com defeito.', 'Formas de pagamento aceitas.'] },
+      { h2: 'Separe coleção e aposta', paragraphs: ['Use uma parte do pedido para testar modelos novos e concentre o restante nos que já vendem bem. Essa divisão limita o prejuízo quando um modelo não agrada o público.'] },
+    ],
+    related: { categorias: true, regioes: ['bras', 'bom-retiro'] },
+  },
+  {
+    slug: 'como-comecar-a-revender-roupas',
+    title: 'Como começar a revender roupas: primeiros passos | Guia',
+    description: 'Primeiros passos para revender roupas: escolha do nicho, planejamento do primeiro pedido, formalização e divulgação simples.',
+    h1: 'Como começar a revender roupas',
+    intro: 'Começar a revender roupas fica mais simples quando você decide antes o que vai vender, quanto pode investir e como vai formalizar a atividade. Estes passos ajudam a organizar o primeiro pedido sem se perder no excesso de opções.',
+    sections: [
+      { h2: 'Escolha um nicho', paragraphs: ['Revender tudo ao mesmo tempo costuma dificultar a compra e a divulgação. Escolha um público e um tipo de peça, como moda feminina casual ou roupa infantil, e aprofunde-se nele antes de ampliar.'] },
+      { h2: 'Defina o orçamento do primeiro pedido', paragraphs: ['Calcule quanto pode gastar sem comprometer as contas do mês. Depois, divida o valor entre a base de peças que você já sabe que vende e uma pequena parte para testes.'] },
+      { h2: 'Formalize a atividade com um contador', paragraphs: ['Antes de vender ao público, confirme com um contador qual formato de empresa se encaixa no seu caso e quais são as obrigações fiscais. As regras mudam conforme o tipo de venda e o estado, então vale consultar um profissional.'] },
+      { h2: 'Monte uma tabela de custos', paragraphs: ['Some o preço da peça, o frete, as embalagens e as taxas de pagamento. Compare esse total com o preço de venda para saber se a margem cobre o seu tempo e o risco do estoque.'] },
+      { h2: 'Divulgue de forma simples', paragraphs: ['Mostre as peças com boas fotos, descreva tamanhos e cores e responda rápido às mensagens. No começo, é melhor usar poucos canais bem cuidados do que espalhar esforço em muitos.'] },
+    ],
+    related: { categorias: true, regioes: ['bras', 'bom-retiro'] },
+  },
 ];
 
 export const guiaPorSlug = (slug) => GUIAS.find((g) => g.slug === slug) || null;
