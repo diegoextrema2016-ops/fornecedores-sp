@@ -83,5 +83,11 @@ export async function supabaseServico(caminho, { method = 'GET', corpo, prefer, 
     body: corpo ? JSON.stringify(corpo) : undefined,
   });
   if (!r.ok) throw new Error(`supabase_${r.status}`);
-  return r.status === 204 ? null : r.json();
+  return lerCorpoSupabase(r.status, await r.text());
+}
+
+// Resposta sem corpo (204, ou 201 com return=minimal) não é JSON: devolve null em vez de lançar erro.
+export function lerCorpoSupabase(status, texto) {
+  if (status === 204 || !texto || !texto.trim()) return null;
+  return JSON.parse(texto);
 }
