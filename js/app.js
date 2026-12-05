@@ -74,6 +74,7 @@ const routes = [
   [/^\/admin\/regioes$/, () => withMount(adm.adminRegions(), (r) => adm.mountAdminRegions(r, renderLocal)), { admin: true }],
   [/^\/admin\/usuarios$/, () => withMount(adm.adminUsers(), (r) => adm.mountAdminUsers(r, renderLocal)), { admin: true }],
   [/^\/admin\/pagamentos$/, () => withMount(adm.adminPayments(), (r) => adm.mountAdminPayments(r, renderLocal)), { admin: true }],
+  [/^\/admin\/testes$/, () => withMount(adm.adminTestes(), (r) => adm.mountAdminTestes(r)), { admin: true }],
   [/^\/admin\/migracao$/, () => withMount(adm.adminBackup(), (r) => adm.mountAdminBackup(r, render)), { admin: true }],
 ];
 
