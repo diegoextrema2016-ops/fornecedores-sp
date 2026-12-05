@@ -68,11 +68,19 @@ export const api = {
   },
 
   // ----- Autenticação -----
-  async signUp({ name, email, password, redirectTo, newsOptIn = false }) {
+  async signUp({ name, email, password, redirectTo, newsOptIn = false, phone = '', phoneOptIn = false }) {
     const { data, error } = await sb.auth.signUp({
       email,
       password,
-      options: { data: { name, news_opt_in: Boolean(newsOptIn) }, emailRedirectTo: redirectTo },
+      options: {
+        data: {
+          name,
+          news_opt_in: Boolean(newsOptIn),
+          phone: phone || '',
+          phone_opt_in: Boolean(phone) && Boolean(phoneOptIn),
+        },
+        emailRedirectTo: redirectTo,
+      },
     });
     if (error) throw error;
     // Com confirmação de e-mail ligada, o Supabase não devolve sessão até o clique no link.
