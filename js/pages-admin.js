@@ -78,6 +78,7 @@ export function adminLayout(active, title, body) {
         ${link('/admin/regioes', 'regions', 'Bairros e cidades', 'map')}
         <span class="admin-group">Financeiro e acesso</span>
         ${link('/admin/pagamentos', 'payments', 'Pagamentos', 'wallet')}
+        ${link('/admin/testes', 'tests', 'Contas de teste', 'spark')}
         ${link('/admin/usuarios', 'users', 'Usuários', 'users')}
         ${link('/admin/migracao', 'backup', 'Backup e migração', 'tag')}
         <a class="admin-exit" href="/sair">${ico('logout', 18)}<span>Sair</span></a>
@@ -1042,6 +1043,35 @@ export function adminPayments() {
     { label: 'Observação', cell: (s) => `<span class="muted small">${e(s.paymentNote)}</span>` },
   ]);
 
+  return adminLayout('payments', 'Pagamentos', `
+    <p class="muted">Os pagamentos do Mercado Pago liberam o acesso automaticamente, assim que são aprovados. Aqui você acompanha as assinaturas e pode cancelar acessos.</p>
+    <h2>Assinaturas ativas (${active.length})</h2>
+    ${active.length ? activeTable : emptyState('Nenhuma assinatura ativa', 'As assinaturas confirmadas aparecem aqui até o prazo acabar.')}
+    ${closed.length ? `<h2>Encerradas ou recusadas (${closed.length})</h2>${closedTable}` : ''}`);
+}
+
+export function mountAdminPayments(root, rerender) {
+  root.addEventListener('click', async (ev) => {
+    const cancelBtn = ev.target.closest('[data-pay-cancel]');
+    const find = (id) => store.subscriptions.adminList().find((s) => s.id === id);
+
+    if (cancelBtn) {
+      const s = find(cancelBtn.dataset.payCancel);
+      if (!s) return toast('Assinatura não encontrada. Atualize a página.', 'error');
+      const yes = await confirmDialog({
+        title: 'Cancelar o acesso?',
+        text: `${s.userName || s.userEmail} perde o acesso aos contatos agora. O histórico fica registrado.`,
+        confirmLabel: 'Cancelar acesso',
+        danger: true,
+      });
+      if (!yes) return;
+      if (await attempt(() => store.subscriptions.cancel(s.id, 'Cancelada pelo administrador'), 'Acesso cancelado.')) rerender();
+    }
+  });
+}
+
+// ---------- Contas de teste ----------
+export function adminTestes() {
   const duracoes = [[30, '30 minutos'], [60, '1 hora'], [120, '2 horas'], [180, '3 horas']];
   const formTeste = `
     <section class="card" id="teste-area">
@@ -1058,15 +1088,12 @@ export function adminPayments() {
       <div id="teste-resultado" role="status"></div>
     </section>`;
 
-  return adminLayout('payments', 'Pagamentos', `
-    <p class="muted">Os pagamentos do Mercado Pago liberam o acesso automaticamente, assim que são aprovados. Aqui você acompanha as assinaturas e pode cancelar acessos.</p>
-    ${formTeste}
-    <h2>Assinaturas ativas (${active.length})</h2>
-    ${active.length ? activeTable : emptyState('Nenhuma assinatura ativa', 'As assinaturas confirmadas aparecem aqui até o prazo acabar.')}
-    ${closed.length ? `<h2>Encerradas ou recusadas (${closed.length})</h2>${closedTable}` : ''}`);
+  return adminLayout('tests', 'Contas de teste', `
+    <p class="muted">Contas de teste para quem está conhecendo a plataforma. Ficam separadas dos pagamentos.</p>
+    ${formTeste}`);
 }
 
-export function mountAdminPayments(root, rerender) {
+export function mountAdminTestes(root) {
   root.addEventListener('submit', async (ev) => {
     if (ev.target.id !== 'teste-form') return;
     ev.preventDefault();
@@ -1092,24 +1119,6 @@ export function mountAdminPayments(root, rerender) {
       toast(err.message || 'Não foi possível criar a conta de teste.', 'error');
     } finally {
       botao.disabled = false;
-    }
-  });
-
-  root.addEventListener('click', async (ev) => {
-    const cancelBtn = ev.target.closest('[data-pay-cancel]');
-    const find = (id) => store.subscriptions.adminList().find((s) => s.id === id);
-
-    if (cancelBtn) {
-      const s = find(cancelBtn.dataset.payCancel);
-      if (!s) return toast('Assinatura não encontrada. Atualize a página.', 'error');
-      const yes = await confirmDialog({
-        title: 'Cancelar o acesso?',
-        text: `${s.userName || s.userEmail} perde o acesso aos contatos agora. O histórico fica registrado.`,
-        confirmLabel: 'Cancelar acesso',
-        danger: true,
-      });
-      if (!yes) return;
-      if (await attempt(() => store.subscriptions.cancel(s.id, 'Cancelada pelo administrador'), 'Acesso cancelado.')) rerender();
     }
   });
 }
