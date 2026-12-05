@@ -37,6 +37,6 @@ test('texto do e-mail escapa HTML vindo do banco', () => {
 
 test('migração 024 não guarda segredo no arquivo e não expõe a função', () => {
   const sql = readFileSync(new URL('../supabase/migration-024-avisos-automaticos.sql', import.meta.url), 'utf8');
-  assert.doesNotMatch(sql, /app\.avisos_secret',\s*'[^']/);
+  assert.doesNotMatch(sql, /'secret',\s*'[^<]/);
   assert.match(sql, /revoke all on function public\.dispara_avisos_fornecedor\(\) from public, anon, authenticated/);
 });
