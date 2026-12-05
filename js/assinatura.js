@@ -20,3 +20,11 @@ export function accessExpiresAt(list = [], now = Date.now()) {
   const sub = bestSubscription(list, now);
   return sub?.expiresAt ? new Date(sub.expiresAt).getTime() : Infinity;
 }
+
+// Conta de teste: plano 'teste', sem pagamento. Vê as fichas, mas não os contatos.
+export const PLANO_TESTE = 'teste';
+
+// Tem assinatura paga ativa neste instante? O teste não conta para contatos.
+export function hasPaidSubscription(list = [], now = Date.now()) {
+  return list.some((s) => s.planId !== PLANO_TESTE && s.status === 'active' && new Date(s.expiresAt).getTime() > now);
+}

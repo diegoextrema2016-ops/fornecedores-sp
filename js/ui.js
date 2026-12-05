@@ -1,7 +1,7 @@
 // Componentes de interface que devolvem HTML (strings). Todo texto vindo do usuário passa por escapeHtml.
 import { SITE } from './config.js';
 import { escapeHtml as e, whatsappTarget, mapsLink, formatCount, instagramHandle, normalizeUrl, formatPhone, maskPhone, maskHandle } from './utils.js';
-import { canSeeCatalog } from './access.js';
+import { canSeeContacts } from './access.js';
 import { store } from './store.js';
 import { subcategoriasDoFornecedor } from './search.js';
 import { icon as svg, iconeDaCategoria, headerHtml, footerHtml } from './visual.js';
@@ -124,7 +124,7 @@ export function openPhotoViewer(srcs, index = 0, alt = 'Foto') {
 }
 
 // Cartão de fornecedor: faixa de capa (foto ou ícone da categoria), logo sobreposta, dados e contato.
-export function supplierCard(s, { categoryName = '', regionName = '', favorite = false, unlocked = canSeeCatalog() } = {}) {
+export function supplierCard(s, { categoryName = '', regionName = '', favorite = false, unlocked = canSeeContacts() } = {}) {
   // Para visitantes, o cartão não mostra logo nem nome reais: aparece um rótulo genérico.
   // (Visual apenas; o link da ficha ainda tem o endereço público do fornecedor.)
   const masked = !unlocked;

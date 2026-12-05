@@ -4,7 +4,7 @@ import { api } from './api.js';
 import { CATEGORIES, REGIONS, SUPPLIER_TYPES } from './data.js';
 import { store } from './store.js';
 import { go } from './nav.js';
-import { canSeeCatalog } from './access.js';
+import { canSeeCatalog, canSeeContacts } from './access.js';
 import { filterSuppliers, sortSuppliers, paginate, rankCategoriesByAccess } from './search.js';
 import { escapeHtml as e, formatCount, mapsLink, whatsappTarget, instagramHandle, normalizeUrl, formatPhone, maskPhone, maskHandle } from './utils.js';
 import {
@@ -627,7 +627,8 @@ export function supplierPage({ slug }) {
     sessionStorage.setItem(viewedKey, '1');
     store.suppliers.incrementViews(s.id);
   }
-  const unlocked = canSeeCatalog();
+  // Ficha aberta para quem tem catálogo (inclusive o teste); contatos só para assinante pago.
+  const unlocked = canSeeContacts();
   // Dado escondido do visitante não é "não informado": ele existe, só está reservado a assinantes.
   const semDado = unlocked ? 'Não informado' : 'Disponível para assinantes';
   const links = supplierMapLinks(s);

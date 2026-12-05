@@ -10,7 +10,7 @@ import { api, AUTH_REDIRECT } from './api.js';
 import { slugify } from './utils.js';
 import * as M from './mapping.js';
 import { instagramKey, phoneKey } from './extract.js';
-import { bestSubscription, hasActiveSubscription, accessExpiresAt } from './assinatura.js';
+import { bestSubscription, hasActiveSubscription, accessExpiresAt, hasPaidSubscription, PLANO_TESTE } from './assinatura.js';
 import { imagePathFromUrl, imageRefsOf } from './imagens.js';
 
 const GUEST_FAV_KEY = 'spf:v2:guest-favorites';
@@ -521,6 +521,15 @@ const subscriptions = {
   },
   isActive() {
     return hasActiveSubscription(state.subscriptions);
+  },
+  // Assinatura paga ativa (não conta o teste). Libera os contatos.
+  isPaid() {
+    return hasPaidSubscription(state.subscriptions);
+  },
+  // Conta de teste em vigor: vê as fichas, sem contatos.
+  isTrial() {
+    const sub = bestSubscription(state.subscriptions);
+    return Boolean(sub) && sub.planId === PLANO_TESTE && hasActiveSubscription(state.subscriptions);
   },
   // Todas as assinaturas da pessoa logada (da mais recente para a mais antiga).
   list() {
