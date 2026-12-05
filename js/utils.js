@@ -132,10 +132,12 @@ export function validateSupplier(data, { requireTerms = true, required = true } 
   return { ok: Object.keys(e).length === 0, errors: e };
 }
 
-export function validateUser({ name = '', email = '', password = '', confirm = '' } = {}, { requirePassword = true } = {}) {
+export function validateUser({ name = '', email = '', password = '', confirm = '', phone = '' } = {}, { requirePassword = true } = {}) {
   const e = {};
   if (name.trim().length < 2) e.name = 'Informe seu nome.';
   if (!isEmail(email)) e.email = 'Informe um e-mail válido.';
+  // Telefone é opcional; se for preenchido, precisa ser DDD + número.
+  if (String(phone).trim() && !isBrazilPhone(phone)) e.phone = 'Telefone inválido. Use DDD + número.';
   if (requirePassword) {
     if (password.length < 8) e.password = 'A senha deve ter pelo menos 8 caracteres.';
     if (password !== confirm) e.confirm = 'As senhas não coincidem.';

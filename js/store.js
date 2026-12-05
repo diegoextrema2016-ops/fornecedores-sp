@@ -169,10 +169,10 @@ async function doRefresh() {
 
 // ---------- Autenticação ----------
 const auth = {
-  async signUp({ name, email, password, newsOptIn = false }) {
+  async signUp({ name, email, password, newsOptIn = false, phone = '', phoneOptIn = false }) {
     lastRefreshAt = 0;
     try {
-      return await api.signUp({ name: name.trim(), email: email.trim().toLowerCase(), password, newsOptIn, redirectTo: AUTH_REDIRECT.signup() });
+      return await api.signUp({ name: name.trim(), email: email.trim().toLowerCase(), password, newsOptIn, phone: phone.trim(), phoneOptIn, redirectTo: AUTH_REDIRECT.signup() });
     } catch (err) {
       throw new Error(M.authErrorMessage(err));
     }
