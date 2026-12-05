@@ -83,7 +83,6 @@ export function registerPage() {
         <div class="field"><label for="r-pass">Senha (mínimo 8 caracteres)</label><input id="r-pass" name="password" type="password" required autocomplete="new-password"><span class="field-error" id="err-password" role="alert"></span></div>
         <div class="field"><label for="r-conf">Confirmar senha</label><input id="r-conf" name="confirm" type="password" required autocomplete="new-password"><span class="field-error" id="err-confirm" role="alert"></span></div>
         <div class="field"><label for="r-phone">Telefone ou WhatsApp (opcional)</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><span class="field-error" id="err-phone" role="alert"></span></div>
-        <label class="check-aviso"><input type="checkbox" name="phone_opt_in"> <span>Aceito receber mensagens no WhatsApp ou por telefone sobre o meu acesso e a minha assinatura. Posso pedir para parar a qualquer momento.</span></label>
         <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
         <label class="check-aviso"><input type="checkbox" name="news_opt_in"> <span>Quero receber avisos de novos fornecedores por e-mail e no site. Posso desativar quando quiser.</span></label>
         <p class="small muted">Enviaremos um e-mail para confirmar o endereço. Não use uma senha que você usa em outros sites.</p>
@@ -105,7 +104,6 @@ export function registerPage() {
             password: values.password,
             newsOptIn: values.news_opt_in === 'on',
             phone: values.phone || '',
-            phoneOptIn: values.phone_opt_in === 'on',
           });
           if (needsConfirmation) {
             root.querySelector('#register-area').innerHTML = `

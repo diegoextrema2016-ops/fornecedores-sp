@@ -68,7 +68,7 @@ export const api = {
   },
 
   // ----- Autenticação -----
-  async signUp({ name, email, password, redirectTo, newsOptIn = false, phone = '', phoneOptIn = false }) {
+  async signUp({ name, email, password, redirectTo, newsOptIn = false, phone = '' }) {
     const { data, error } = await sb.auth.signUp({
       email,
       password,
@@ -77,7 +77,6 @@ export const api = {
           name,
           news_opt_in: Boolean(newsOptIn),
           phone: phone || '',
-          phone_opt_in: Boolean(phone) && Boolean(phoneOptIn),
         },
         emailRedirectTo: redirectTo,
       },
