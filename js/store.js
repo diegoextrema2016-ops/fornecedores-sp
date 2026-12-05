@@ -331,11 +331,9 @@ const suppliers = {
   },
   save: saveSupplier,
   setStatus(id, status) {
-    return patchSupplier(id, { status }).then((resultado) => {
-      // Aprovado agora: manda o aviso por e-mail. Falha aqui não desfaz a aprovação (o aviso continua pendente).
-      if (status === 'approved' && id) api.enviarAvisosFornecedor(id).catch(() => {});
-      return resultado;
-    });
+    // O e-mail de novo fornecedor sai sozinho, pelo banco, na aprovação (migration-024).
+    // Não chamamos o envio daqui para não disparar dois e-mails para a mesma pessoa.
+    return patchSupplier(id, { status });
   },
   setCategory(id, slug) {
     return patchSupplier(id, { category: slug });
