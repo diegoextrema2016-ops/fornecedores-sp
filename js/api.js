@@ -85,6 +85,25 @@ export const api = {
     // Com confirmação de e-mail ligada, o Supabase não devolve sessão até o clique no link.
     return { needsConfirmation: !data.session };
   },
+  // ----- Conta de teste (administrador) -----
+  // O servidor confere se quem chama é administrador e devolve a senha temporária uma única vez.
+  async criarContaTeste({ nome, email, minutos }) {
+    const { data } = await sb.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Entre como administrador para criar a conta de teste.');
+    const r = await fetch('/api/teste/criar', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome, email, minutos }),
+    });
+    const corpo = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (r.status === 409) throw new Error('Este e-mail já tem conta. Use outro e-mail para o teste.');
+      if (r.status === 400) throw new Error('Confira o nome, o e-mail e a duração.');
+      throw new Error('Não foi possível criar a conta de teste. Tente de novo.');
+    }
+    return corpo;
+  },
   // ----- Avisos de novos fornecedores -----
   // Envio por e-mail: o servidor confere se quem chama é administrador e manda só para quem aceitou.
   async enviarAvisosFornecedor(supplierId) {

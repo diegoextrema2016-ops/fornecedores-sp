@@ -11,6 +11,14 @@ export function canSeeCatalog() {
   return store.subscriptions.isActive();
 }
 
+// Contatos (WhatsApp, Instagram, endereço, site): administrador ou assinante pago. A conta de teste fica de fora.
+export function canSeeContacts() {
+  const session = store.session.get();
+  if (!session) return false;
+  if (session.role === 'admin') return true;
+  return store.subscriptions.isPaid();
+}
+
 export function subscriptionInfo() {
   const session = store.session.get();
   if (!session || session.role === 'admin') return null;

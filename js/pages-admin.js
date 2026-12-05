@@ -1042,14 +1042,59 @@ export function adminPayments() {
     { label: 'Observação', cell: (s) => `<span class="muted small">${e(s.paymentNote)}</span>` },
   ]);
 
+  const duracoes = [[30, '30 minutos'], [60, '1 hora'], [120, '2 horas'], [180, '3 horas']];
+  const formTeste = `
+    <section class="card" id="teste-area">
+      <h2>Criar conta de teste</h2>
+      <p class="muted small">A pessoa vê as fichas dos fornecedores, sem os contatos. Ao fim do prazo, o acesso acaba sozinho e aparece o botão para assinar. A senha aparece só uma vez.</p>
+      <form class="form" id="teste-form" novalidate>
+        <div class="field"><label for="t-nome">Nome</label><input id="t-nome" name="nome" required></div>
+        <div class="field"><label for="t-email">E-mail</label><input id="t-email" name="email" type="email" required></div>
+        <div class="field"><label for="t-minutos">Duração</label>
+          <select id="t-minutos" name="minutos">${duracoes.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+        </div>
+        <button class="btn btn-primary" type="submit">Criar conta de teste</button>
+      </form>
+      <div id="teste-resultado" role="status"></div>
+    </section>`;
+
   return adminLayout('payments', 'Pagamentos', `
     <p class="muted">Os pagamentos do Mercado Pago liberam o acesso automaticamente, assim que são aprovados. Aqui você acompanha as assinaturas e pode cancelar acessos.</p>
+    ${formTeste}
     <h2>Assinaturas ativas (${active.length})</h2>
     ${active.length ? activeTable : emptyState('Nenhuma assinatura ativa', 'As assinaturas confirmadas aparecem aqui até o prazo acabar.')}
     ${closed.length ? `<h2>Encerradas ou recusadas (${closed.length})</h2>${closedTable}` : ''}`);
 }
 
 export function mountAdminPayments(root, rerender) {
+  root.addEventListener('submit', async (ev) => {
+    if (ev.target.id !== 'teste-form') return;
+    ev.preventDefault();
+    const form = ev.target;
+    const botao = form.querySelector('button[type="submit"]');
+    const saida = root.querySelector('#teste-resultado');
+    botao.disabled = true;
+    try {
+      const resposta = await api.criarContaTeste({
+        nome: form.nome.value,
+        email: form.email.value,
+        minutos: Number(form.minutos.value),
+      });
+      const fim = formatDate(resposta.expiraEm);
+      saida.innerHTML = `
+        <div class="notice">
+          <p>Conta criada. Envie estes dados para a pessoa:</p>
+          <p><strong>E-mail:</strong> ${e(resposta.email)}<br><strong>Senha temporária:</strong> <code>${e(resposta.senha)}</code></p>
+          <p class="muted small">Acesso até ${e(fim)}. Anote a senha agora: ela não aparece de novo.</p>
+        </div>`;
+      form.reset();
+    } catch (err) {
+      toast(err.message || 'Não foi possível criar a conta de teste.', 'error');
+    } finally {
+      botao.disabled = false;
+    }
+  });
+
   root.addEventListener('click', async (ev) => {
     const cancelBtn = ev.target.closest('[data-pay-cancel]');
     const find = (id) => store.subscriptions.adminList().find((s) => s.id === id);

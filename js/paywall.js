@@ -62,8 +62,10 @@ export function openPaywall() {
 function showPlans() {
   const sub = subscriptionInfo();
   const active = sub && sub.status === 'active' && new Date(sub.expiresAt).getTime() > Date.now();
-  const status = active
-    ? `<p class="notice">Seu acesso está ativo até <strong>${formatDate(sub.expiresAt)}</strong>. Você pode renovar agora para estender o prazo.</p>`
+  const status = active && sub.planId === 'teste'
+    ? `<p class="notice">Você está no teste gratuito até <strong>${formatDate(sub.expiresAt)}</strong>. Os contatos completos ficam liberados para quem assina. Assine agora para não perder o acesso.</p>`
+    : active
+      ? `<p class="notice">Seu acesso está ativo até <strong>${formatDate(sub.expiresAt)}</strong>. Você pode renovar agora para estender o prazo.</p>`
     : sub && sub.status === 'pending'
       ? '<p class="notice">Você tem um pagamento em andamento. Assim que o Mercado Pago confirmar, o acesso é liberado automaticamente.</p>'
       : '';
