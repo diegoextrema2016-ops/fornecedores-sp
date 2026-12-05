@@ -59,3 +59,10 @@ test('assinatura paga cancelada ou pendente não libera contatos', () => {
   assert.equal(hasPaidSubscription([sub('mensal', 'cancelled', 60)], agora), false);
   assert.equal(hasPaidSubscription([sub('anual', 'pending', 60)], agora), false);
 });
+
+test('resposta 201 sem corpo (return=minimal) não quebra a leitura', async () => {
+  const { lerCorpoSupabase } = await import('../servidor/mercadopago.js');
+  assert.equal(lerCorpoSupabase(201, ''), null);
+  assert.equal(lerCorpoSupabase(204, ''), null);
+  assert.deepEqual(lerCorpoSupabase(200, '[{"id":1}]'), [{ id: 1 }]);
+});
