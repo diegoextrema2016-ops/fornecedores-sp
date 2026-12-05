@@ -4,7 +4,7 @@ import { SITE } from './config.js';
 import { icon as ico } from './visual.js';
 import { store } from './store.js';
 import { go, currentLocation } from './nav.js';
-import { escapeHtml as e, formatDate, formatCount, slugify } from './utils.js';
+import { escapeHtml as e, formatDate, formatCount, slugify, formatPhone } from './utils.js';
 import { toast, confirmDialog, emptyState, pagination } from './ui.js';
 import { PLANS } from './config.js';
 import { supplierFormHtml, checkSupplierForm, readImages, LIMITS } from './forms.js';
@@ -886,12 +886,13 @@ export function adminUsers() {
   return adminLayout('users', 'Usuários', users.length ? `
     <div class="table-wrap">
       <table class="table">
-        <thead><tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Cadastro</th></tr></thead>
+        <thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Tipo</th><th>Cadastro</th></tr></thead>
         <tbody>
           ${users.map((u) => `
             <tr>
               <td>${e(u.name)}</td>
               <td>${e(u.email)}</td>
+              <td>${u.phone ? e(formatPhone(u.phone)) : '<span class="muted">—</span>'}</td>
               <td>
                 <select data-user-type="${e(u.id)}" aria-label="Tipo de ${e(u.name)}">
                   ${[...USER_TYPES, ...(u.type === 'admin' ? ['admin'] : [])]

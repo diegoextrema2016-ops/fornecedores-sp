@@ -57,7 +57,7 @@ export const api = {
     return check(await sb.from('profiles').select('id, name, email, type, created_at').eq('id', userId).maybeSingle());
   },
   async loadUsers() {
-    return check(await sb.from('profiles').select('id, name, email, type, created_at').order('created_at', { ascending: false }));
+    return check(await sb.from('profiles').select('id, name, email, type, created_at, phone').order('created_at', { ascending: false }));
   },
   async setUserType(userId, type) {
     check(await sb.from('profiles').update({ type }).eq('id', userId));

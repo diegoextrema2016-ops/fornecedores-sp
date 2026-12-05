@@ -145,7 +145,7 @@ export function contactToRow(s, supplierId) {
 
 // ---------- Usuários, assinaturas ----------
 export function userFromRow(row) {
-  return { id: row.id, name: row.name || '', email: row.email || '', type: row.type || 'comprador', createdAt: row.created_at || null };
+  return { id: row.id, name: row.name || '', email: row.email || '', phone: row.phone || '', type: row.type || 'comprador', createdAt: row.created_at || null };
 }
 
 export function subscriptionFromRow(row) {
