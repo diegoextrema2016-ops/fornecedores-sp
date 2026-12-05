@@ -100,7 +100,8 @@ export const api = {
     if (!r.ok) {
       if (r.status === 409) throw new Error('Este e-mail já tem conta. Use outro e-mail para o teste.');
       if (r.status === 400) throw new Error('Confira o nome, o e-mail e a duração.');
-      throw new Error('Não foi possível criar a conta de teste. Tente de novo.');
+      const detalhe = corpo.detalhe ? ` (${corpo.error}: ${corpo.detalhe})` : '';
+      throw new Error(`Não foi possível criar a conta de teste${detalhe}. Tente de novo.`);
     }
     return corpo;
   },

@@ -42,7 +42,7 @@ export default async function handler(req, res) {
       }),
     });
     if (cria.status === 422 || cria.status === 400) return res.status(409).json({ error: 'email_em_uso' });
-    if (!cria.ok) return res.status(502).json({ error: 'criar_usuario' });
+    if (!cria.ok) return res.status(502).json({ error: 'criar_usuario', detalhe: `auth_${cria.status}` });
     const usuario = await cria.json();
 
     const agora = new Date();
@@ -62,10 +62,11 @@ export default async function handler(req, res) {
           payment_note: 'Conta de teste criada pelo administrador',
         },
       });
-    } catch {
+    } catch (err) {
       // Sem assinatura, a conta não teria acesso: desfaz a criação para não deixar conta sem prazo.
       await fetch(`${destino.supabaseUrl}/auth/v1/admin/users/${usuario.id}`, { method: 'DELETE', headers: cabecalhosServico(chave) });
-      return res.status(502).json({ error: 'criar_assinatura' });
+      // Só o código HTTP do banco vai de volta (sem segredos), para diagnóstico.
+      return res.status(502).json({ error: 'criar_assinatura', detalhe: err?.message || 'desconhecido' });
     }
 
     return res.status(200).json({ email, senha, expiraEm: expira.toISOString() });
