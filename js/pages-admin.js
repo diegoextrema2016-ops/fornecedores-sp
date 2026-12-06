@@ -254,6 +254,7 @@ function bulkBarHtml() {
         ${cats.filter((c) => (c.subcategories || []).length).map((c) => `<optgroup label="${e(c.name)}">${c.subcategories.map((n) => `<option value="${e(c.slug)}||${e(n)}">${e(n)}</option>`).join('')}</optgroup>`).join('')}
       </select>
       <button class="btn btn-secondary btn-sm" type="button" data-bulk-sub-apply>Aplicar subcategoria</button>
+      <button class="btn btn-danger btn-sm" type="button" data-bulk-delete>Excluir selecionados</button>
       <span class="muted small" data-bulk-count>0 selecionados</span>
     </div>`;
 }
@@ -324,6 +325,27 @@ export function mountAdminSuppliers(root, rerender) {
   });
 
   root.addEventListener('click', async (ev) => {
+    if (ev.target.closest('[data-bulk-delete]')) {
+      const ids = [...root.querySelectorAll('[data-select]:checked')].map((c) => c.dataset.select);
+      if (!ids.length) return toast('Marque pelo menos um fornecedor.', 'error');
+      const ok = await confirmDialog({
+        title: 'Excluir fornecedores selecionados?',
+        text: `${ids.length} fornecedor(es) serão removidos permanentemente do site. Esta ação não pode ser desfeita.`,
+        confirmLabel: 'Excluir',
+        danger: true,
+      });
+      if (!ok) return;
+      // Os cartões saem da lista na hora; se o banco recusar, a tela volta ao normal.
+      const gravacao = Promise.all(ids.map((id) => store.suppliers.remove(id)));
+      rerender();
+      const deu = await attempt(() => gravacao, `${ids.length} fornecedor(es) excluídos.`);
+      if (deu) {
+        publicarPaginas();
+        avisarOutrasAbas();
+      }
+      return;
+    }
+
     if (ev.target.closest('[data-bulk-apply]')) {
       const slug = root.querySelector('[data-bulk-category]').value;
       const ids = [...root.querySelectorAll('[data-select]:checked')].map((c) => c.dataset.select);
