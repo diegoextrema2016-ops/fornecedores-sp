@@ -1098,3 +1098,14 @@ html { background: var(--papel-2); }
 .avisos-rodape { padding: .75rem 1rem; border-top: 1px solid var(--border); }
 .check-aviso { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--text-2); }
 .check-aviso input { margin-top: .25rem; }
+
+/* ---------- Cronômetro da conta de teste ---------- */
+.cronometro-teste { position: fixed; left: 1rem; bottom: 1rem; z-index: 135; display: flex; align-items: center; gap: .5rem; max-width: calc(100vw - 2rem); background: var(--ink); color: #fff; border-radius: 999px; padding: .35rem .4rem .35rem .8rem; box-shadow: 0 10px 24px -10px rgba(11, 16, 32, .5); font-size: .85rem; }
+.cronometro-toggle { display: inline-flex; align-items: center; gap: .4rem; background: transparent; border: 0; color: inherit; font: inherit; cursor: pointer; padding: .2rem 0; white-space: nowrap; }
+.cronometro-tempo { font-variant-numeric: tabular-nums; font-weight: 800; }
+.cronometro-assinar { background: #fff; color: var(--ink); border-radius: 999px; padding: .3rem .75rem; font-weight: 700; font-size: .8rem; white-space: nowrap; }
+.cronometro-assinar:hover { text-decoration: none; filter: brightness(.95); }
+.cronometro-teste.is-fechado { padding-right: .8rem; }
+/* Enquanto o aviso de cookies está na tela, o cronômetro fica escondido: o aviso cobre a faixa de baixo. */
+body:has(> .aviso-cookies) .cronometro-teste { display: none; }
+.cronometro-teste.is-fechado .cronometro-rotulo, .cronometro-teste.is-fechado .cronometro-assinar { display: none; }

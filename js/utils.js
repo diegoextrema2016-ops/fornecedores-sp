@@ -215,3 +215,14 @@ export function pixPayload({ key, amount, name, city, txid = '***' } = {}) {
     + tlv('62', tlv('05', txid));
   return body + '6304' + crc16Ccitt(body + '6304');
 }
+
+// mm:ss até uma hora; h:mm:ss acima disso.
+export function formataTempo(ms) {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  const mm = String(m).padStart(2, '0');
+  const ss = String(s).padStart(2, '0');
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
