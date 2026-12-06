@@ -15,27 +15,70 @@ const escapaHtml = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 // Um e-mail por fornecedor aprovado, para cada pessoa que aceitou novidades.
 // Mostra só nome, categoria e link: os contatos ficam para quem tem assinatura ativa.
+// Layout em tabelas e estilos embutidos, para funcionar nos clientes de e-mail comuns. Vai também uma versão em texto puro.
 export function mensagemDoAviso(aviso) {
   const link = `${SITE.url}${aviso.link || '/site'}`;
   const sair = `${SITE.url}/conta`;
   const nomeFornecedor = aviso.suppliers?.name || '';
+  const titulo = nomeFornecedor || aviso.title || 'Novo fornecedor';
   const categoria = aviso.suppliers?.categories?.name || '';
-  const linhaCategoria = categoria ? `<p style="margin:0 0 16px;color:#6c6f78">Categoria: ${escapaHtml(categoria)}</p>` : '';
+  const primeiroNome = String(aviso.profiles?.name || '').trim().split(/\s+/)[0];
+  const saudacaoTexto = primeiroNome ? `Olá, ${primeiroNome}!` : 'Olá!';
+  const saudacao = escapaHtml(saudacaoTexto);
+  const linhaCategoriaHtml = categoria
+    ? `<p style="margin:0;color:#6c6f78;font-size:14px;">Categoria: ${escapaHtml(categoria)}</p>`
+    : '';
+  const linhaCategoriaTexto = categoria ? `Categoria: ${categoria}\n` : '';
   return {
     from: REMETENTE,
     to: [aviso.profiles.email],
-    subject: `Novo fornecedor no portal: ${nomeFornecedor || aviso.title}`,
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#1b2233;max-width:560px;line-height:1.5">
-      <p>Olá, ${escapaHtml(aviso.profiles.name || '')}!</p>
-      <p>Entrou um novo fornecedor no Fornecedores de SP:</p>
-      <p style="font-size:18px;font-weight:700;margin:12px 0 4px">${escapaHtml(nomeFornecedor || aviso.title)}</p>
-      ${linhaCategoria}
-      <p>As fichas completas e os contatos ficam disponíveis para quem tem assinatura ativa.</p>
-      <p style="margin:24px 0"><a href="${escapaHtml(link)}" style="background:#2457f5;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700">Ver no portal</a></p>
-      <hr style="border:none;border-top:1px solid #e5e7ee;margin:24px 0">
-      <p style="font-size:12px;color:#6c6f78">Fornecedores de SP · CNPJ ${CNPJ}<br>
-      Você recebe este e-mail porque optou por receber novidades na sua conta. Para parar, <a href="${escapaHtml(sair)}">desative a opção em Minha conta</a>.</p>
-    </div>`,
+    subject: `Novo fornecedor no portal: ${titulo}`,
+    text: `${saudacaoTexto}
+
+Um novo fornecedor acaba de ser aprovado no portal.
+
+${titulo}
+${linhaCategoriaTexto}
+As fichas completas e os contatos ficam disponíveis para quem tem assinatura ativa.
+
+Ver fornecedor no portal: ${link}
+
+Fornecedores de SP · CNPJ ${CNPJ}
+Para parar de receber novidades, acesse Minha conta: ${sair}
+`,
+    html: `<!doctype html>
+<html lang="pt-BR">
+<body style="margin:0;padding:0;background:#f4f5f8;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Um novo fornecedor acaba de ser aprovado no portal.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f5f8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">
+  <tr><td align="center">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden;">
+      <tr><td style="background:#1b2233;padding:18px 28px;color:#ffffff;font-size:16px;font-weight:700;">Fornecedores de SP</td></tr>
+      <tr><td style="padding:28px;color:#1b2233;font-size:15px;line-height:1.6;">
+        <p style="margin:0 0 14px;">${saudacao}</p>
+        <p style="margin:0 0 20px;">Um novo fornecedor acaba de ser aprovado no portal.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6fb;border-radius:10px;">
+          <tr><td style="padding:18px 20px;">
+            <p style="margin:0 0 6px;font-size:18px;font-weight:700;color:#1b2233;">${escapaHtml(titulo)}</p>
+            ${linhaCategoriaHtml}
+          </td></tr>
+        </table>
+        <p style="margin:20px 0 24px;">As fichas completas e os contatos ficam disponíveis para quem tem assinatura ativa.</p>
+        <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+          <td style="border-radius:8px;background:#2457f5;">
+            <a href="${escapaHtml(link)}" style="display:inline-block;padding:12px 22px;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;">Ver fornecedor no portal</a>
+          </td>
+        </tr></table>
+      </td></tr>
+      <tr><td style="padding:18px 28px;background:#f4f6fb;color:#6c6f78;font-size:12px;line-height:1.5;">
+        Fornecedores de SP · CNPJ ${CNPJ}<br>
+        Você recebe este e-mail porque optou por receber novidades na sua conta. Para parar, <a href="${escapaHtml(sair)}" style="color:#2457f5;">desative a opção em Minha conta</a>.
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`,
     headers: { 'List-Unsubscribe': `<${sair}>` },
   };
 }
