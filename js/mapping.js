@@ -54,6 +54,8 @@ export function supplierFromRow(row, categorySlugById = new Map()) {
     description: row.description || '',
     category: categorySlugById.get(row.category_id) || '',
     categoryId: row.category_id || null,
+    secondaryCategory: categorySlugById.get(row.secondary_category_id) || '',
+    secondaryCategoryId: row.secondary_category_id || null,
     subcategory: row.subcategory || '',
     supplierType: row.supplier_type || '',
     bairro: row.bairro || '',
@@ -96,12 +98,13 @@ export function supplierFromRow(row, categorySlugById = new Map()) {
 
 // Campos da tabela suppliers. approval_status, verified, featured e is_demo só entram com asAdmin:
 // o banco também impede que um usuário comum altere esses campos (trigger guard_supplier_columns).
-export function supplierToRow(s, { categoryId = null, asAdmin = false } = {}) {
+export function supplierToRow(s, { categoryId = null, secondaryCategoryId = null, asAdmin = false } = {}) {
   const row = {
     name: s.name,
     slug: s.slug,
     description: s.description || '',
     category_id: categoryId,
+    secondary_category_id: secondaryCategoryId,
     subcategory: s.subcategory || '',
     supplier_type: s.supplierType || null,
     bairro: s.bairro || '',

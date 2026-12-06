@@ -61,7 +61,7 @@ export function filterSuppliers(suppliers, filters = {}, ctx = {}) {
 
   return suppliers
     .filter((s) => s.status === 'approved')
-    .filter((s) => !filters.category || s.category === filters.category)
+    .filter((s) => !filters.category || s.category === filters.category || s.secondaryCategory === filters.category)
     .filter((s) => !filters.subcategory || temSubcategoria(s, filters.subcategory))
     .filter((s) => !filters.bairro || s.bairro === filters.bairro)
     .filter((s) => !filters.supplierType || s.supplierType === filters.supplierType)
@@ -118,9 +118,11 @@ export function paginate(list, page = 1, pageSize = 12) {
 export function rankCategoriesByAccess(categories, suppliers) {
   const totals = {};
   for (const s of suppliers) {
-    const t = totals[s.category] || (totals[s.category] = { accesses: 0, suppliers: 0 });
-    t.accesses += Number(s.views) || 0;
-    t.suppliers += 1;
+    for (const slug of new Set([s.category, s.secondaryCategory].filter(Boolean))) {
+      const t = totals[slug] || (totals[slug] = { accesses: 0, suppliers: 0 });
+      t.accesses += Number(s.views) || 0;
+      t.suppliers += 1;
+    }
   }
   return categories
     .filter((c) => totals[c.slug])

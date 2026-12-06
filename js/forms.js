@@ -103,6 +103,7 @@ export function supplierFormHtml(s = {}, { admin = false, loggedEmail = '' } = {
         ${text('instagram', 'Instagram (@usuario)', { ph: '@sualoja' })}
         ${text('site', 'Site', { ph: 'www.sualoja.com.br' })}
         ${select('category', `Categoria${star}`, categoryOptions(s.category), s.category, R)}
+        ${select('secondaryCategory', 'Segunda categoria (opcional)', categoryOptions(s.secondaryCategory), s.secondaryCategory || '', false)}
         ${subcategoriaCampo(s)}
         ${select('supplierType', `Tipo de fornecedor${star}`, SUPPLIER_TYPES.map((t) => [t.value, t.label]), (admin ? 'atacadista' : s.supplierType || ''), R)}
       </div>
@@ -296,6 +297,7 @@ export function readSupplierForm(form) {
     instagram: str('instagram'),
     site: str('site'),
     category: str('category'),
+    secondaryCategory: str('secondaryCategory'),
     subcategory: str('subcategory'),
     supplierType: str('supplierType'),
     address: str('address'),

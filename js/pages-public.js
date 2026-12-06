@@ -58,7 +58,9 @@ function allCategories() {
 
 function countByCategory() {
   const counts = {};
-  for (const s of store.suppliers.approved()) counts[s.category] = (counts[s.category] || 0) + 1;
+  for (const s of store.suppliers.approved()) {
+    for (const slug of new Set([s.category, s.secondaryCategory].filter(Boolean))) counts[slug] = (counts[slug] || 0) + 1;
+  }
   return counts;
 }
 

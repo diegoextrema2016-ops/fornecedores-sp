@@ -38,7 +38,7 @@ function check({ data, error }) {
 // Colunas de "suppliers" que o site usa. owner_id NÃO está aqui: o banco não entrega esse campo à API
 // (supabase/migration-008). Mantenha esta lista igual à da migração 008; tests/supabase-colunas.test.mjs confere.
 export const SUPPLIER_COLUMNS = [
-  'id', 'name', 'slug', 'description', 'category_id', 'subcategory_id', 'subcategory', 'supplier_type',
+  'id', 'name', 'slug', 'description', 'category_id', 'secondary_category_id', 'subcategory_id', 'subcategory', 'supplier_type',
   'bairro', 'city', 'state', 'sale_wholesale', 'sale_retail', 'sale_resellers', 'ships_other_cities',
   'min_order', 'hours', 'tags', 'logo_url', 'approval_status', 'verified', 'featured', 'is_demo', 'views',
   'created_at', 'updated_at',

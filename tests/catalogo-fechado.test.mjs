@@ -73,10 +73,12 @@ test('colunas de suppliers do app são as mesmas da migração 008 (owner_id fic
   const bloco = api.match(/export const SUPPLIER_COLUMNS = \[([\s\S]*?)\]\.join/);
   assert.ok(bloco, 'SUPPLIER_COLUMNS não encontrado');
   const doApp = [...bloco[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
-  const mig = ler('supabase/migration-008-protecao-owner-id.sql');
-  const grant = mig.match(/grant select \(([\s\S]*?)\) on public\.suppliers/);
-  assert.ok(grant, 'grant de colunas não encontrado na migração 008');
-  const doBanco = grant[1].split(',').map((c) => c.trim()).filter(Boolean);
+  const doBanco = [];
+  for (const arq of ['supabase/migration-008-protecao-owner-id.sql', 'supabase/migration-016-categoria-secundaria.sql']) {
+    const grant = ler(arq).match(/grant select \(([\s\S]*?)\) on public\.suppliers/);
+    assert.ok(grant, `grant de colunas não encontrado em ${arq}`);
+    doBanco.push(...grant[1].split(',').map((c) => c.trim()).filter(Boolean));
+  }
   assert.deepEqual([...doApp].sort(), [...doBanco].sort());
   assert.ok(!doApp.includes('owner_id'));
 });

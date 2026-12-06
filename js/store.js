@@ -259,6 +259,9 @@ async function saveSupplier(data, { asAdmin = false, checkDuplicates = false } =
   }
   const categoryId = categoryIdBySlug(merged.category);
   if (merged.category && !categoryId) throw new Error('Categoria inexistente. Crie a categoria antes de usá-la.');
+  const segundaCategoria = merged.secondaryCategory && merged.secondaryCategory !== merged.category ? merged.secondaryCategory : '';
+  const secondaryCategoryId = segundaCategoria ? categoryIdBySlug(segundaCategoria) : null;
+  if (segundaCategoria && !secondaryCategoryId) throw new Error('Segunda categoria inexistente. Crie a categoria antes de usá-la.');
   const slug = M.uniqueSlug(state.suppliers, merged.slug || slugify(merged.name), id);
 
   const logo = await persistImage(merged.logo, id, 'logo');
@@ -272,7 +275,7 @@ async function saveSupplier(data, { asAdmin = false, checkDuplicates = false } =
     .map((u) => imagePathFromUrl(u))
     .filter(Boolean);
 
-  const supplierRow = M.supplierToRow({ ...merged, slug, logo }, { categoryId, asAdmin });
+  const supplierRow = M.supplierToRow({ ...merged, slug, logo }, { categoryId, secondaryCategoryId, asAdmin });
   const saved = existing
     ? await api.updateSupplier(id, supplierRow)
     : await api.insertSupplier({ id, ...supplierRow });
@@ -417,7 +420,7 @@ const categories = {
   },
   // Só remove se nenhum fornecedor usar a categoria. Caso contrário, retorna { ok:false }.
   async remove(slug) {
-    if (state.suppliers.some((s) => s.category === slug)) {
+    if (state.suppliers.some((s) => s.category === slug || s.secondaryCategory === slug)) {
       return { ok: false, reason: 'Há fornecedores nesta categoria. Mova-os antes de excluir.' };
     }
     await api.deleteCategory(slug);
@@ -425,7 +428,7 @@ const categories = {
     return { ok: true };
   },
   countSuppliers(slug) {
-    return state.suppliers.filter((s) => s.status === 'approved' && s.category === slug).length;
+    return state.suppliers.filter((s) => s.status === 'approved' && (s.category === slug || s.secondaryCategory === slug)).length;
   },
 };
 
