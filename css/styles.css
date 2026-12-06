@@ -1106,4 +1106,6 @@ html { background: var(--papel-2); }
 .cronometro-assinar { background: #fff; color: var(--ink); border-radius: 999px; padding: .3rem .75rem; font-weight: 700; font-size: .8rem; white-space: nowrap; }
 .cronometro-assinar:hover { text-decoration: none; filter: brightness(.95); }
 .cronometro-teste.is-fechado { padding-right: .8rem; }
+/* Enquanto o aviso de cookies está na tela, o cronômetro fica escondido: o aviso cobre a faixa de baixo. */
+body:has(> .aviso-cookies) .cronometro-teste { display: none; }
 .cronometro-teste.is-fechado .cronometro-rotulo, .cronometro-teste.is-fechado .cronometro-assinar { display: none; }
