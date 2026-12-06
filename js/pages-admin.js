@@ -278,6 +278,10 @@ function importSummaryHtml(plan) {
         ${c.duplicadas ? `${formatCount(c.duplicadas)} duplicadas ignoradas.` : ''}</p>
       <p class="small muted">Com Instagram: ${formatCount(c.comInstagram)} · WhatsApp (número): ${formatCount(c.comWhatsapp)} · Link de WhatsApp: ${formatCount(c.comLinkWhatsapp)} · Site ou bio: ${formatCount(c.comSite)} · Sem contato: ${formatCount(c.semContato)}</p>
       <ul class="small">${cats}</ul>
+      <label class="small" style="display:flex;gap:.5rem;align-items:center;margin:.75rem 0">
+        <input type="checkbox" data-import-pending checked>
+        Importar como pendente (eu reviso, edito e aprovo depois)
+      </label>
       <button class="btn btn-primary" type="button" data-import-run ${plan.records.length ? '' : 'disabled'}>Importar ${formatCount(plan.records.length)} fornecedores</button>
     </div>`;
 }
@@ -395,18 +399,21 @@ export function mountAdminSuppliers(root, rerender) {
     }
 
     if (ev.target.closest('[data-import-run]') && pendingPlan) {
+      const comoPendente = root.querySelector('[data-import-pending]')?.checked !== false;
       const ok = await confirmDialog({
         title: 'Importar fornecedores?',
-        text: `${pendingPlan.records.length} fornecedores serão publicados na listagem.`,
+        text: comoPendente
+          ? `${pendingPlan.records.length} fornecedores serão salvos como pendentes. Nada aparece no site até você aprovar.`
+          : `${pendingPlan.records.length} fornecedores serão publicados na listagem.`,
         confirmLabel: 'Importar',
       });
       if (!ok) return;
       const plan = pendingPlan;
       pendingPlan = null;
       let res = null;
-      await attempt(async () => { res = await applyImport(store, plan.records); },
+      await attempt(async () => { res = await applyImport(store, plan.records, { status: comoPendente ? 'pending' : undefined }); },
         null);
-      if (res) toast(`${res.imported} fornecedores importados${res.categoriesCreated ? `, ${res.categoriesCreated} categorias criadas` : ''}.`);
+      if (res) toast(`${res.imported} fornecedores importados${comoPendente ? ' como pendentes' : ''}${res.categoriesCreated ? `, ${res.categoriesCreated} categorias criadas` : ''}.`);
       return rerender();
     }
 

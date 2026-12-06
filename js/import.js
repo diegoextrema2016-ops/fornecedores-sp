@@ -134,7 +134,8 @@ export function planImport(rows, existing = []) {
 }
 
 // Grava os registros no store (Supabase): cria categorias que faltarem e salva cada fornecedor.
-export async function applyImport(store, records) {
+// opts.status: 'pending' para revisar e aprovar depois; sem opts, mantém o status do registro (approved).
+export async function applyImport(store, records, opts = {}) {
   const known = new Set(store.categories.list().map((c) => c.slug));
   let categoriesCreated = 0;
   for (const r of records) {
@@ -144,6 +145,7 @@ export async function applyImport(store, records) {
       categoriesCreated++;
     }
     const { categoryName, ...supplier } = r;
+    if (opts.status) supplier.status = opts.status;
     await store.suppliers.save(supplier, { asAdmin: true });
   }
   return { imported: records.length, categoriesCreated };
