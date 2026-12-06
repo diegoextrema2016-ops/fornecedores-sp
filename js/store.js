@@ -110,11 +110,15 @@ async function doRefresh() {
   const user = await api.currentUser();
   // Catálogo e fornecedores são independentes: buscamos os dois ao mesmo tempo.
   // O banco só devolve fornecedores a quem tem direito (assinante ativo, dono ou administrador).
-  const [catalog, rawSuppliers] = await Promise.all([api.loadCatalog(), api.loadSuppliers()]);
+  const [catalog, rawSuppliers, acessos30] = await Promise.all([
+    api.loadCatalog(),
+    api.loadSuppliers(),
+    api.loadVisualizacoes30Dias().catch(() => new Map()),
+  ]);
   const categories = catalog.categories.map((c) =>
     M.categoryFromRow(c, catalog.subcategories.filter((s) => s.category_id === c.id)));
   const slugMap = new Map(categories.map((c) => [c.id, c.slug]));
-  const suppliers = rawSuppliers.map((r) => M.supplierFromRow(r, slugMap));
+  const suppliers = rawSuppliers.map((r) => ({ ...M.supplierFromRow(r, slugMap), acessos30: acessos30.get(r.id) || 0 }));
   // Imagens: URLs assinadas só para quem recebeu as linhas acima (o banco recusa o resto).
   // Começa já, em paralelo com o perfil; a tela não espera por ela (as fotos entram depois).
   const signing = api.signImageUrls(imageRefsOf(rawSuppliers)).catch(() => new Map());

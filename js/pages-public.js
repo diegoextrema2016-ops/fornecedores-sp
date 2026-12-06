@@ -372,7 +372,7 @@ export function mostAccessedPage() {
     ${breadcrumbs([{ label: 'Início', href: '/site' }, { label: 'Categorias', href: '/categorias' }, { label: 'Mais acessados' }])}
     <section class="container section-tight">
       <h1>Categorias mais acessadas</h1>
-      <p class="lead">Ordenadas pelo total de acessos aos fornecedores de cada categoria.</p>
+      <p class="lead">Ordenadas pelo total de acessos dos últimos 30 dias aos fornecedores de cada categoria.</p>
       ${items ? `<ol class="plain-list ranked-list">${items}</ol>` : emptyState('Ainda não há acessos', 'Assim que os fornecedores começarem a receber visitas, as categorias aparecem aqui.', '<a class="btn btn-primary" href="/categorias">Ver todas as categorias</a>')}
     </section>`,
   };

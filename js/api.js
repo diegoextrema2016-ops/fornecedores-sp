@@ -219,6 +219,11 @@ export const api = {
     if (!urls.length) return;
     check(await sb.from('supplier_photos').insert(urls.map((url, i) => ({ supplier_id: supplierId, url, position: i }))));
   },
+  // Visualizações dos últimos 30 dias por fornecedor (só assinantes; para os demais, mapa vazio).
+  async loadVisualizacoes30Dias() {
+    const rows = check(await sb.rpc('visualizacoes_30_dias'));
+    return new Map(rows.map((r) => [r.supplier_id, Number(r.accesses) || 0]));
+  },
   async incrementViews(supplierId) {
     check(await sb.rpc('increment_supplier_views', { p_supplier_id: supplierId }));
   },

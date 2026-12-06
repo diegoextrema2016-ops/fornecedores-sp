@@ -113,14 +113,14 @@ export function paginate(list, page = 1, pageSize = 12) {
   };
 }
 
-// Ranking de categorias por acessos: soma das visualizações dos fornecedores aprovados de cada categoria.
+// Ranking de categorias por acessos: soma das visualizações dos últimos 30 dias dos fornecedores aprovados de cada categoria.
 // Só entram categorias com pelo menos um fornecedor. Empate: ordem alfabética.
 export function rankCategoriesByAccess(categories, suppliers) {
   const totals = {};
   for (const s of suppliers) {
     for (const slug of new Set([s.category, s.secondaryCategory].filter(Boolean))) {
       const t = totals[slug] || (totals[slug] = { accesses: 0, suppliers: 0 });
-      t.accesses += Number(s.views) || 0;
+      t.accesses += Number(s.acessos30) || 0;
       t.suppliers += 1;
     }
   }
