@@ -25,6 +25,45 @@ export const REGIAO_TEXTO = {
 // Guias públicos. Cada guia tem seções com parágrafos e itens de lista.
 export const GUIAS = [
   {
+    slug: 'guia-pratico-25-de-marco',
+    title: 'Guia prático da 25 de Março | Como chegar e o que saber',
+    description: 'Como chegar à 25 de Março de aeroportos e rodoviárias, dicas de segurança, como planejar a compra e onde sacar dinheiro.',
+    h1: 'Guia prático da 25 de Março',
+    intro: 'Com este guia você vai saber se localizar em um dos principais polos de venda do Brasil, não depender de ninguém para fazer suas compras e perder a insegurança de ir para a 25 de Março.',
+    sections: [
+      {
+        h2: 'Como chegar na 25 de Março',
+        paragraphs: ['A 25 de Março é uma única rua localizada no centro histórico da cidade de São Paulo, não é um bairro como muitos pensam. A região da 25 de Março são todas as ruas próximas que também possuem o mesmo ramo de comércio.'],
+        image: { src: '/img/guias/25-de-marco-rua.webp', width: 698, height: 531, alt: 'Placa da Rua 25 de Março, na Rua Vinte e Cinco de Março, com pedestres e barracas no centro de São Paulo', caption: 'Placa da Rua 25 de Março, na Rua Vinte e Cinco de Março.' },
+      },
+      {
+        h2: 'Aeroportos',
+        paragraphs: ['Existem dois principais aeroportos próximos: o aeroporto de Congonhas e o aeroporto de Guarulhos. Tempo de chegada dos aeroportos até a 25 de Março:'],
+        list: ['Do aeroporto de Guarulhos até a região da 25 de Março, o tempo é de 1 hora em média.', 'Do aeroporto de Congonhas até a região da 25 de Março, o tempo é de 40 minutos em média.'],
+        image: { src: '/img/guias/25-de-marco-aeroporto.webp', width: 709, height: 537, alt: 'Passageiro observando a pista de um aeroporto por uma janela de vidro', caption: 'Congonhas e Guarulhos são os aeroportos mais próximos.' },
+      },
+      {
+        h2: 'Rodoviárias',
+        paragraphs: ['Existem duas principais rodoviárias próximas: a rodoviária do Tietê e a rodoviária da Barra Funda.'],
+        list: ['Da rodoviária do Tietê até a região da 25 de Março, o tempo é de 20 minutos em média.', 'Da rodoviária da Barra Funda até a região da 25 de Março, o tempo é de 25 minutos em média.'],
+        image: { src: '/img/guias/25-de-marco-rodoviaria.webp', width: 697, height: 548, alt: 'Ônibus de viagem estacionado em uma plataforma de rodoviária', caption: 'Tietê e Barra Funda são as rodoviárias mais próximas.' },
+      },
+      { h2: 'Dicas de segurança', paragraphs: ['Temos 7 dicas pra você ter a melhor experiência nas suas compras.'] },
+      { h2: '01. Bolsas e carteiras', paragraphs: ['Bolsas e mochilas na frente do corpo. Celulares dentro da bolsa. Evite colocar celular e/ou carteiras no bolso de calças ou casacos, pois a chance de alguém pegar é muito grande.'] },
+      { h2: '02. Cuidado!', paragraphs: ['Na região da 25 de Março é muito comum os “ladrões de bicicleta”. Evite falar ou mexer no celular na rua, pois você pode ser furtada(o).'] },
+      { h2: '03. Qual dia devo ir?', paragraphs: ['Os melhores dias são segunda, terça e quarta, pois as mercadorias estão sendo repostas. A maioria das lojas da 25 de Março não abre aos domingos, então verifique com cada fornecedor.'] },
+      { h2: '04. “Puxadores”', paragraphs: ['Não confie nos desconhecidos, pois na 25 de Março há muitos “puxadores”: pessoas que ficam perguntando o que você procura e oferecendo para te levar até a loja. Não deixe suas compras com desconhecidos enquanto você vai realizar mais compras ou ir ao banheiro, por exemplo.'] },
+      { h2: '05. Atenção', paragraphs: ['Preste atenção em qualquer movimento estranho ao seu redor e procure sempre observar quem está andando do seu lado. Em qualquer situação estranha, entre em alguma loja ou procure o posto policial mais próximo.'] },
+      { h2: '06. Só para adultos', paragraphs: ['A região da 25 de Março é muito movimentada. Evite levar crianças para que você não se distraia.'] },
+      { h2: '07. O que é “RAPA”?', paragraphs: ['Em caso de fiscalização municipal, conhecida como “RAPA”, procure ficar em um canto. Quando ocorre fiscalização na região da 25 de Março, os ambulantes saem correndo com os seus produtos.'] },
+      { h2: 'Faça um planejamento', paragraphs: ['Caso esteja indo ao Bolsão de Compras, anote o número da loja e/ou box. Faça um planejamento com todos os fornecedores que você deseja visitar e os produtos que deseja comprar. É importante anotar dados como endereço completo, WhatsApp e Instagram dos fornecedores.'] },
+      { h2: 'Horário de funcionamento', paragraphs: ['O Bolsão de Compras tem horário de funcionamento diferente das lojas de rua. Os fornecedores geralmente funcionam das 7h às 17h, de segunda a sexta, e aos sábados das 8h ao meio-dia.'] },
+      { h2: 'Onde sacar dinheiro', paragraphs: ['Os seguintes endereços possuem caixas eletrônicos 24 horas:'], list: ['Mercado Municipal: R. da Cantareira, 306 - Centro Histórico de São Paulo, São Paulo - SP, 01024-900', 'Mercado Kenji Yamato: R. Barão de Duprat, 400 - Centro Histórico de São Paulo, São Paulo - SP, 01023-000'] },
+      { h2: 'Formas de pagamento', paragraphs: ['A 25 de Março é conhecida por ter a maior concentração de comércio com os melhores preços. Para que isso aconteça, quase 100% dos lojistas exigem pagamento em dinheiro em espécie. Hoje, com a criação do PIX, muitos deles também aceitam essa forma de pagamento, mas é sempre bom andar com dinheiro físico.'] },
+    ],
+    related: { categorias: true, regioes: ['25-de-marco', 'bras'] },
+  },
+  {
     slug: 'como-encontrar-fornecedores-no-bras',
     title: 'Como encontrar fornecedores no Brás | Guia de atacado SP',
     description: 'Guia prático para encontrar fornecedores de atacado no Brás: onde procurar, o que perguntar antes de comprar e como comparar lojas.',
@@ -215,6 +254,7 @@ export function guiasIndexMainHtml() {
 export function guiaMainHtml(g) {
   const sections = g.sections.map((s) => `
       <h2>${esc(s.h2)}</h2>
+      ${s.image ? `<figure><img src="${esc(s.image.src)}" alt="${esc(s.image.alt)}" width="${esc(String(s.image.width))}" height="${esc(String(s.image.height))}" loading="lazy" decoding="async"><figcaption>${esc(s.image.caption)}</figcaption></figure>` : ''}
       ${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join('')}
       ${s.list ? `<ul>${s.list.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}`).join('');
   const regioes = (g.related?.regioes || []).map((slug) => `<li><a href="/regiao/${esc(slug)}">${esc(REGIAO_NOME[slug] || slug)}</a></li>`).join('');
