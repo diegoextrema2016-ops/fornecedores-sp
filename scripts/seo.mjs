@@ -193,7 +193,7 @@ export function homePage({ categories, regions }) {
       <div class="hero-copy">
         <p class="eyebrow-pill"><span class="dot" aria-hidden="true"></span>Atacado em São Paulo · 25 de Março, Brás, Pari e Bom Retiro</p>
         <h1>Encontre fornecedores para o <span class="accent">seu negócio.</span></h1>
-        <p class="lead">Descubra lojas e distribuidores de atacado nos principais polos comerciais de São Paulo.</p>
+        <p class="lead">Descubra lojas e distribuidores de atacado nos 8 principais polos comerciais do site.</p>
         <form class="search-hero" role="search" action="/fornecedores" data-search-form data-target="/fornecedores">
           <label class="sr-only" for="hero-q">Buscar</label>
           <span class="search-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></span>
