@@ -34,7 +34,7 @@ export function loginPage() {
         <div class="field"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="email"><span class="field-error" id="err-email" role="alert"></span></div>
         <div class="field"><label for="l-pass">Senha</label><input id="l-pass" name="password" type="password" required autocomplete="current-password"><span class="field-error" id="err-password" role="alert"></span></div>
         <button class="btn btn-primary btn-lg" type="submit">Entrar</button>
-        <p class="small muted"><a href="/esqueci-senha">Esqueci minha senha</a> · <a href="/reenviar-confirmacao">Não recebi o e-mail de confirmação</a></p>
+        <p class="small muted"><a href="/esqueci-senha">Esqueci minha senha</a></p>
         <p class="small muted">Ainda não tem conta? <a href="/registro">Criar conta</a></p>
       </form>`,
     })}`,
@@ -85,7 +85,7 @@ export function registerPage() {
         <div class="field"><label for="r-phone">Telefone ou WhatsApp (opcional)</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><span class="field-error" id="err-phone" role="alert"></span></div>
         <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
         <label class="check-aviso"><input type="checkbox" name="news_opt_in"> <span>Quero receber avisos de novos fornecedores por e-mail e no site. Posso desativar quando quiser.</span></label>
-        <p class="small muted">Enviaremos um e-mail para confirmar o endereço. Não use uma senha que você usa em outros sites.</p>
+        <p class="small muted">Não use uma senha que você usa em outros sites.</p>
       </form>`,
     })}`,
     mount: (root) => {
