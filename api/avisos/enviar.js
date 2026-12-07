@@ -116,10 +116,11 @@ export default async function handler(req, res) {
     }
 
     const pendentes = await supabaseServico(
-      `notifications?select=id,title,body,link,profiles(email,name,news_opt_in),suppliers(name,categories(name))&supplier_id=eq.${supplierId}&emailed_at=is.null`,
+      `notifications?select=id,title,body,link,profiles(email,name,news_opt_in,news_opt_in_confirmed_at),suppliers(name,categories(name))&supplier_id=eq.${supplierId}&emailed_at=is.null`,
       { destino },
     );
-    const enviaveis = (pendentes || []).filter((a) => a.profiles?.email && a.profiles.news_opt_in);
+    // Só sai para quem ligou o aviso e confirmou pelo link do e-mail.
+    const enviaveis = (pendentes || []).filter((a) => a.profiles?.email && a.profiles.news_opt_in && a.profiles.news_opt_in_confirmed_at);
 
     let enviados = 0;
     for (let i = 0; i < enviaveis.length; i += LOTE) {

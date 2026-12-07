@@ -1,6 +1,7 @@
 // Login, cadastro de usuário, sair e cadastro público de fornecedor (Supabase Auth).
 import { SITE } from './config.js';
 import { store } from './store.js';
+import { api } from './api.js';
 import { go } from './nav.js';
 import { validateUser, escapeHtml as e } from './utils.js';
 import { toast, breadcrumbs, fieldError } from './ui.js';
@@ -85,7 +86,7 @@ export function registerPage() {
         <div class="field"><label for="r-phone">Telefone ou WhatsApp (opcional)</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><span class="field-error" id="err-phone" role="alert"></span></div>
         <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
         <label class="check-aviso"><input type="checkbox" name="news_opt_in"> <span>Quero receber avisos de novos fornecedores por e-mail e no site. Posso desativar quando quiser.</span></label>
-        <p class="small muted">Não use uma senha que você usa em outros sites.</p>
+        <p class="small muted">Se marcar a caixinha de avisos, enviaremos um e-mail para você confirmar. Não use uma senha que você usa em outros sites.</p>
       </form>`,
     })}`,
     mount: (root) => {
@@ -115,6 +116,8 @@ export function registerPage() {
               </div>`;
             return;
           }
+          // Com a conta já logada, pede a confirmação do aviso por e-mail (só se a caixinha foi marcada).
+          if (values.news_opt_in === 'on') await api.definirAvisosPorEmail(true).catch(() => {});
           await store.refresh();
           toast('Conta criada com sucesso.');
           const destino = leDestino();

@@ -93,9 +93,11 @@ export function iniciaAvisosNoSite() {
     if (botaoEmail) {
       botaoEmail.disabled = true;
       try {
-        await api.definirAvisosPorEmail(!porEmail);
+        const resposta = await api.definirAvisosPorEmail(!porEmail);
         porEmail = !porEmail;
-        toast(porEmail ? 'Você vai receber avisos por e-mail.' : 'Você não recebe mais avisos por e-mail.');
+        if (!porEmail) toast('Você não recebe mais avisos por e-mail.');
+        else if (resposta?.confirmado) toast('Você vai receber avisos por e-mail.');
+        else toast('Enviamos um e-mail para você confirmar. Abra o link para começar a receber avisos.');
       } catch {
         toast('Não foi possível alterar agora. Tente de novo.', 'error');
       }

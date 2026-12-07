@@ -124,14 +124,22 @@ export const api = {
   async marcarAvisosLidos() {
     return check(await sb.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null));
   },
+  // Liga ou desliga o aviso por e-mail pelo servidor. Ligar envia um link de confirmação para o e-mail da conta.
   async definirAvisosPorEmail(valor) {
-    const { data } = await sb.auth.getUser();
-    const id = data?.user?.id;
-    if (!id) throw new Error('Entre na sua conta.');
-    return check(await sb.from('profiles').update({ news_opt_in: valor, news_opt_in_at: valor ? new Date().toISOString() : null }).eq('id', id));
+    const { data } = await sb.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Entre na sua conta.');
+    const r = await fetch('/api/avisos/optin', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ativo: Boolean(valor) }),
+    });
+    const corpo = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(corpo.error || 'Não foi possível alterar agora.');
+    return corpo;
   },
   async lerOptInDeAvisos(userId) {
-    return check(await sb.from('profiles').select('news_opt_in').eq('id', userId).maybeSingle());
+    return check(await sb.from('profiles').select('news_opt_in,news_opt_in_confirmed_at').eq('id', userId).maybeSingle());
   },
 
   async signIn(email, password) {
