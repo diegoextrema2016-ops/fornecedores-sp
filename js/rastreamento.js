@@ -376,6 +376,15 @@ export function iniciaCheckout({ token, valor } = {}) {
   });
 }
 
+// CompleteRegistration: uma vez por conta criada. Não leva dado pessoal: só o nome do produto.
+// Sem consentimento ativo, nada é enviado (a regra fica em enfileira).
+export function registroConcluido() {
+  protegido(() => {
+    if (!ativo) return;
+    enfileira(['track', 'CompleteRegistration', { content_name: NOME_PRODUTO, status: true }]);
+  });
+}
+
 function lêLista(chave) {
   return protegido(() => {
     const valor = JSON.parse(armazenamento()?.getItem(chave) || '[]');

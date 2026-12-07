@@ -2,6 +2,7 @@
 import { SITE } from './config.js';
 import { store } from './store.js';
 import { api } from './api.js';
+import { registroConcluido } from './rastreamento.js';
 import { go } from './nav.js';
 import { validateUser, escapeHtml as e } from './utils.js';
 import { toast, breadcrumbs, fieldError } from './ui.js';
@@ -106,6 +107,8 @@ export function registerPage() {
             newsOptIn: values.news_opt_in === 'on',
             phone: values.phone || '',
           });
+          // Conta criada: evento de cadastro concluído (só dispara com consentimento de cookies).
+          registroConcluido();
           if (needsConfirmation) {
             root.querySelector('#register-area').innerHTML = `
               <div class="card success">
