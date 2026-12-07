@@ -11,7 +11,8 @@
 //   de teste (Sandbox) NÃO contam.
 // - O identificador de cada evento (eventID) é aleatório, criado por tentativa de compra. Nunca contém IDs do banco.
 // - A URL enviada à Meta é sempre limpa: sem query string (termos de busca) e sem hash (tokens).
-// - Nenhum dado pessoal vai à Meta: só valor, moeda, nome do produto e tipo.
+// - Nenhum dado pessoal vai à Meta: só valor, moeda, nome do produto e tipo. O envio pelo servidor (API de Conversões)
+//   leva também um identificador criptografado da conta, e só com o consentimento aceito nesta tentativa.
 // - Qualquer falha do rastreamento fica isolada: nunca lança exceção para o checkout, o login ou a conta.
 // - Rejeitar bloqueia o envio na hora, apaga os dados de marketing e remove os cookies _fbp e _fbc que o site
 //   consegue apagar. Cookies gravados pela Meta em facebook.com não podem ser removidos pelo site.
@@ -353,10 +354,11 @@ function leCheckout(storage = armazenamento()) {
 // Guarda a tentativa de checkout deste navegador e devolve o identificador aleatório dela.
 // Sem consentimento de marketing, nada é guardado e o retorno é null.
 // "sandbox" padrão é true: sem indicador claro, a tentativa é tratada como teste e não gera Purchase.
-export function guardaCheckout({ id, valor, sandbox = true }, storage = armazenamento()) {
+export function guardaCheckout({ id, valor, sandbox = true, token: tokenDado = '' }, storage = armazenamento()) {
   return protegido(() => {
     if (!ativo || !id) return null;
-    const token = novoIdentificador();
+    // O identificador pode vir de fora (o mesmo enviado ao servidor), para a Meta juntar os eventos.
+    const token = /^[a-f0-9]{16,64}$/i.test(tokenDado) ? tokenDado : novoIdentificador();
     protegido(() => storage?.setItem(CHECKOUT_CHAVE, JSON.stringify({ id, token, valor, sandbox, em: Date.now() })));
     return token;
   }, null);

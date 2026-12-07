@@ -128,7 +128,7 @@ test('Sandbox: sem indicador claro (ausente, nulo ou texto), não gera Purchase'
 test('Sandbox: guardaCheckout grava o indicador e, sem ele, assume teste', () => {
   // No Node o módulo não fica ativo (sem consentimento), então a gravação é conferida pelo código-fonte.
   const fonte = lerFonte('js/rastreamento.js');
-  assert.ok(fonte.includes('export function guardaCheckout({ id, valor, sandbox = true }'), 'padrão fecha: sem indicador é teste');
+  assert.ok(fonte.includes('export function guardaCheckout({ id, valor, sandbox = true, token: tokenDado'), 'padrão fecha: sem indicador é teste');
   assert.ok(fonte.includes('JSON.stringify({ id, token, valor, sandbox, em: Date.now() })'));
 });
 
@@ -136,8 +136,8 @@ test('Sandbox: api.js e paywall.js passam o indicador; resposta sem ele vira tes
   const api = lerFonte('js/api.js');
   assert.ok(api.includes("sandbox: corpo.sandbox !== false"), 'ausência do campo vira teste');
   const paywall = lerFonte('js/paywall.js');
-  assert.ok(paywall.includes('const { url, id, sandbox } = await api.criarPagamento(plano.id);'));
-  assert.ok(paywall.includes('guardaCheckout({ id, valor: plano.price, sandbox })'));
+  assert.ok(paywall.includes('const { url, id, sandbox } = await api.criarPagamento(plano.id, {'));
+  assert.ok(paywall.includes('guardaCheckout({ id, valor: plano.price, sandbox, token: eventId })'));
 });
 
 test('Sandbox: servidor só acrescenta o indicador, sem mudar a escolha da URL', () => {

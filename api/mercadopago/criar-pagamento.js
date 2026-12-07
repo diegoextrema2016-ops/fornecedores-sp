@@ -3,6 +3,8 @@
 // Na prévia da Vercel usa só o projeto DEV e o sandbox; em produção, o projeto e o token de produção.
 import { planoOferecido } from '../../js/pagamento.js';
 import { destinoDoServidor, usuarioDaSessao, supabaseServico, criarPreferencia } from '../../servidor/mercadopago.js';
+import { META } from '../../js/config.js';
+import { montaEvento, enviaParaMeta, eventIdValido } from '../../servidor/meta-capi.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -22,6 +24,9 @@ export default async function handler(req, res) {
 
   const token = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const plano = planoOferecido(req.body?.planId);
+  // Identificador do navegador para a Meta (deduplicação) e o consentimento de marketing dele nesta tentativa.
+  const eventId = eventIdValido(req.body?.eventId);
+  const consentimento = req.body?.consentimento === true && Boolean(eventId);
   if (!token) return res.status(401).json({ error: 'Entre na sua conta para assinar.' });
   if (!plano) return res.status(400).json({ error: 'Plano inválido.' });
 
@@ -42,6 +47,8 @@ export default async function handler(req, res) {
         starts_at: agora,
         expires_at: agora,
         payment_note: 'Mercado Pago: aguardando pagamento',
+        event_id: eventId,
+        event_consent: consentimento,
       },
     });
     if (!assinatura || !UUID.test(assinatura.id)) throw new Error('pedido_nao_criado');
@@ -69,6 +76,13 @@ export default async function handler(req, res) {
     });
 
     const url = destino.sandbox ? preferencia.sandbox_init_point : preferencia.init_point;
+    // InitiateCheckout pelo servidor: só com consentimento de marketing e fora da prévia (sandbox).
+    if (consentimento && !destino.sandbox) {
+      await enviaParaMeta(montaEvento({
+        nome: 'InitiateCheckout', eventId, valor: plano.price, nomeProduto: 'Assinatura Fornecedores de SP',
+        url: `${destino.siteUrl}/planos`, usuarioId: usuario.id,
+      }), { token: process.env.META_CAPI_TOKEN, pixelId: META.pixelId });
+    }
     // O id do pedido é do próprio cliente: identifica a tentativa para o rastreamento (InitiateCheckout e Purchase).
     // "sandbox" é só informativo para o rastreamento: não autoriza pagamento nem acesso. Token de teste começa com TEST-.
     const sandbox = destino.sandbox === true || String(process.env.MP_ACCESS_TOKEN).startsWith('TEST-');

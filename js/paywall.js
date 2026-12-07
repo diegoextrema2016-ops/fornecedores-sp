@@ -7,7 +7,7 @@ import { escapeHtml as e, formatDate } from './utils.js';
 import { toast } from './ui.js';
 import { subscriptionInfo } from './access.js';
 import { guardaDestino } from './retorno.js';
-import { iniciaCheckout, guardaCheckout, aguardaRastreamento } from './rastreamento.js';
+import { iniciaCheckout, guardaCheckout, aguardaRastreamento, novoIdentificador, rastreamentoAtivo } from './rastreamento.js';
 
 const money = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 
@@ -95,10 +95,12 @@ async function pagar(botao) {
   botao.disabled = true;
   botao.textContent = 'Abrindo pagamento…';
   try {
-    const { url, id, sandbox } = await api.criarPagamento(plano.id);
+    // Identificador da tentativa: o mesmo vai ao servidor (eventos pela API de Conversões) e ao navegador (Pixel).
+    const eventId = sem(() => novoIdentificador()) || '';
+    const { url, id, sandbox } = await api.criarPagamento(plano.id, { eventId, consentimento: sem(() => rastreamentoAtivo()) === true });
     // Rastreamento isolado: qualquer falha dele (SDK, adblock, storage) não pode impedir o pagamento.
     // Início de checkout de verdade: o pedido já existe no servidor e o link foi criado.
-    const token = sem(() => guardaCheckout({ id, valor: plano.price, sandbox }));
+    const token = sem(() => guardaCheckout({ id, valor: plano.price, sandbox, token: eventId }));
     sem(() => iniciaCheckout({ token, valor: plano.price }));
     // Com o pixel ativo, espera o SDK (até 1,2 s) para o evento sair antes do redirecionamento.
     await sem(() => aguardaRastreamento(1200));

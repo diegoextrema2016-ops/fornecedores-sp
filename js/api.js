@@ -304,14 +304,14 @@ export const api = {
     }
   },
   // Inicia o pagamento pelo Mercado Pago (Pix ou cartão). Devolve o link do checkout.
-  async criarPagamento(planId) {
+  async criarPagamento(planId, { eventId = '', consentimento = false } = {}) {
     const { data } = await sb.auth.getSession();
     const token = data?.session?.access_token;
     if (!token) throw new Error('Entre na sua conta para assinar.');
     const r = await fetch('/api/mercadopago/criar-pagamento', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', authorization: `Bearer ${token}` },
-      body: JSON.stringify({ planId }),
+      body: JSON.stringify({ planId, eventId, consentimento: Boolean(consentimento) }),
     });
     const corpo = await r.json().catch(() => ({}));
     if (!r.ok || !corpo.url) throw new Error(corpo.error || 'Não foi possível iniciar o pagamento.');

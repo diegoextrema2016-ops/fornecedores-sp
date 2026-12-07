@@ -2,6 +2,8 @@
 // Não confia no corpo da requisição: confere a assinatura e consulta o pagamento direto na API do Mercado Pago.
 import { planoOferecido, pagamentoAprovadoValido, novoVencimento, pagamentoDesfeito } from '../../js/pagamento.js';
 import { destinoDoServidor, assinaturaMercadoPagoValida, buscarPagamento, supabaseServico } from '../../servidor/mercadopago.js';
+import { META } from '../../js/config.js';
+import { montaEvento, enviaParaMeta } from '../../servidor/meta-capi.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -40,7 +42,7 @@ export default async function handler(req, res) {
     if (!UUID.test(assinaturaId)) return res.status(200).end();
 
     const [linha] = await supabaseServico(
-      `subscriptions?id=eq.${assinaturaId}&select=id,user_id,plan,amount,status,mp_payment_id`,
+      `subscriptions?id=eq.${assinaturaId}&select=id,user_id,plan,amount,status,mp_payment_id,event_id,event_consent`,
       { destino },
     );
     if (!linha) return res.status(200).end();
@@ -87,10 +89,10 @@ export default async function handler(req, res) {
       dias: plano.days,
     });
     // Só ativa se ainda estiver pendente: uma segunda entrega não duplica o prazo.
-    await supabaseServico(`subscriptions?id=eq.${linha.id}&status=eq.pending`, {
+    const ativadas = await supabaseServico(`subscriptions?id=eq.${linha.id}&status=eq.pending&select=id`, {
       destino,
       method: 'PATCH',
-      prefer: 'return=minimal',
+      prefer: 'return=representation',
       corpo: {
         status: 'active',
         starts_at: new Date().toISOString(),
@@ -98,6 +100,14 @@ export default async function handler(req, res) {
         payment_note: 'Mercado Pago: pagamento aprovado',
       },
     });
+    // Compra confirmada: Purchase pelo servidor. Só se a tentativa teve consentimento e se não é prévia.
+    // Ativação repetida não entra aqui (o filtro status=eq.pending já não acha a linha).
+    if (Array.isArray(ativadas) && ativadas.length && linha.event_consent && linha.event_id && !destino.sandbox) {
+      await enviaParaMeta(montaEvento({
+        nome: 'Purchase', eventId: linha.event_id, valor: linha.amount, nomeProduto: 'Assinatura Fornecedores de SP',
+        url: `${destino.siteUrl}/conta`, usuarioId: linha.user_id,
+      }), { token: process.env.META_CAPI_TOKEN, pixelId: META.pixelId });
+    }
     return res.status(200).end();
   } catch (err) {
     console.error('webhook: falha', err?.message);
