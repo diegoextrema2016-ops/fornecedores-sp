@@ -3,11 +3,14 @@
 // e nunca vai para o navegador nem para logs. Sem essa variável, nada é enviado e o site segue normal.
 // Falhas de envio jamais interrompem o webhook do Mercado Pago: quem chama deve capturar o erro.
 import { createSign } from 'node:crypto';
+import { SITE } from '../js/config.js';
 import { supabaseServico, usuarioDaSessao } from './mercadopago.js';
 
 const ESCOPO = 'https://www.googleapis.com/auth/firebase.messaging';
 const URL_TOKEN_GOOGLE = 'https://oauth2.googleapis.com/token';
-const ICONE = '/img/icons/icon-192.png';
+// O iOS exige endereços completos (https) para ícone e link da notificação.
+const ICONE = `${SITE.url}/img/icons/icon-192.png`;
+const absoluto = (caminho) => (/^https?:\/\//.test(caminho) ? caminho : `${SITE.url}${caminho}`);
 // Códigos do FCM que significam: este token não existe mais (o aparelho desinstalou o site ou revogou a permissão).
 const TOKEN_EXTINTO = new Set(['UNREGISTERED', 'NOT_FOUND']);
 
@@ -55,6 +58,7 @@ export async function tokenDeAcesso(conta, { agora = Date.now(), fetchFn = fetch
 // Envia uma notificação a um aparelho. Devolve o código de erro (nunca o token nem a resposta completa).
 export async function enviaParaDispositivo(conta, { token, titulo, corpo, link }, { fetchFn = fetch } = {}) {
   const acesso = await tokenDeAcesso(conta, { fetchFn });
+  const destino = absoluto(link);
   const r = await fetchFn(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(conta.projeto)}/messages:send`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${acesso}`, 'Content-Type': 'application/json' },
@@ -62,9 +66,9 @@ export async function enviaParaDispositivo(conta, { token, titulo, corpo, link }
       message: {
         token,
         notification: { title: titulo, body: corpo },
-        data: { link },
+        data: { link: destino },
         webpush: {
-          fcm_options: { link },
+          fcm_options: { link: destino },
           notification: { icon: ICONE, badge: ICONE },
         },
       },

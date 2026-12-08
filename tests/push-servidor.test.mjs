@@ -78,6 +78,9 @@ test('envio ao FCM usa o token de acesso e não devolve o token nem a resposta',
   const envio = fetchFn.chamadas.find((c) => c.url.includes('fcm.googleapis.com'));
   assert.match(envio.url, /\/v1\/projects\/fornecedores-sp\/messages:send$/);
   assert.equal(envio.opcoes.headers.Authorization, 'Bearer acesso-teste');
+  const corpo = JSON.parse(envio.opcoes.body).message;
+  assert.equal(corpo.webpush.fcm_options.link, 'https://www.fornecedoresdesp.com.br/admin');
+  assert.equal(corpo.webpush.notification.icon, 'https://www.fornecedoresdesp.com.br/img/icons/icon-192.png');
 });
 
 test('token extinto é marcado para remoção; erro comum não remove', async () => {
