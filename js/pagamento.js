@@ -52,3 +52,35 @@ export function avisoDoRetorno(parametro, acessoAtivo = false) {
   }
   return null;
 }
+
+// Motivos de recusa do Mercado Pago (status_detail), agrupados em poucas mensagens para o cliente.
+// O código vai na volta do checkout (?motivo=...). Nunca leva dado do cliente.
+const MENSAGENS_RECUSA = {
+  saldo: 'O cartão está sem saldo ou limite disponível. Tente outro cartão ou pague com Pix.',
+  dados: 'Algum dado do cartão foi digitado errado. Confira o número, a validade e o código de segurança, ou pague com Pix.',
+  banco: 'O banco pediu autorização para esta compra ou bloqueou o cartão para compras online. Fale com o banco ou pague com Pix.',
+  seguranca: 'A compra foi recusada por segurança. Tente outro cartão ou pague com Pix.',
+  tentativas: 'Foram feitas muitas tentativas com este cartão. Use outro cartão ou pague com Pix.',
+  parcelas: 'Este cartão não aceita o parcelamento oferecido. Tente de novo à vista ou pague com Pix.',
+  duplicado: 'Já existe um pagamento igual em análise. Aguarde alguns minutos antes de tentar de novo.',
+  outro: 'O pagamento não foi aprovado. Tente com Pix ou outro cartão.',
+};
+
+// Converte o motivo do Mercado Pago em um código da lista acima.
+export function motivoDaRecusa(statusDetail = '') {
+  const s = String(statusDetail || '');
+  if (s === 'cc_rejected_insufficient_amount') return 'saldo';
+  if (s.startsWith('cc_rejected_bad_filled')) return 'dados';
+  if (s === 'cc_rejected_call_for_authorize' || s === 'cc_rejected_card_disabled') return 'banco';
+  if (['cc_rejected_high_risk', 'cc_rejected_blacklist', 'cc_rejected_other_reason'].includes(s)) return 'seguranca';
+  if (s === 'cc_rejected_max_attempts') return 'tentativas';
+  if (s === 'cc_rejected_invalid_installments') return 'parcelas';
+  if (s === 'cc_rejected_duplicated_payment') return 'duplicado';
+  return 'outro';
+}
+
+// Aviso da página de planos para uma recusa. Código desconhecido cai na mensagem geral.
+export function avisoDaRecusa(codigo) {
+  const texto = MENSAGENS_RECUSA[codigo] || MENSAGENS_RECUSA.outro;
+  return { tom: 'erro', titulo: 'O pagamento não foi aprovado', texto, aguardando: false };
+}

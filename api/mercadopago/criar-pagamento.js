@@ -53,7 +53,7 @@ export default async function handler(req, res) {
     });
     if (!assinatura || !UUID.test(assinatura.id)) throw new Error('pedido_nao_criado');
 
-    const preferencia = await criarPreferencia({
+    const corpoPreferencia = {
       items: [{ title: plano.name, quantity: 1, unit_price: Number(plano.price), currency_id: 'BRL' }],
       external_reference: assinatura.id,
       payer: usuario.email ? { email: usuario.email } : undefined,
@@ -61,12 +61,22 @@ export default async function handler(req, res) {
       back_urls: {
         success: `${destino.siteUrl}/conta?pagamento=aprovado`,
         pending: `${destino.siteUrl}/conta?pagamento=pendente`,
-        failure: `${destino.siteUrl}/planos?pagamento=recusado`,
+        failure: `${destino.siteUrl}/api/mercadopago/retorno-recusado`,
       },
       auto_return: 'approved',
       statement_descriptor: 'FORNECEDORES SP',
+      payment_methods: { default_payment_method_id: 'pix' },
       metadata: { user_id: usuario.id, plan: plano.id },
-    }, process.env.MP_ACCESS_TOKEN, assinatura.id);
+    };
+    // Se o Mercado Pago recusar o pedido por causa do Pix pré-selecionado, tenta de novo sem ele (chave de idempotência nova).
+    let preferencia;
+    try {
+      preferencia = await criarPreferencia(corpoPreferencia, process.env.MP_ACCESS_TOKEN, assinatura.id);
+    } catch (err) {
+      if (err?.message !== 'mercadopago_preferencia_400') throw err;
+      const { payment_methods: _semPix, ...semPix } = corpoPreferencia;
+      preferencia = await criarPreferencia(semPix, process.env.MP_ACCESS_TOKEN, `${assinatura.id}-sem-pix`);
+    }
 
     await supabaseServico(`subscriptions?id=eq.${assinatura.id}`, {
       destino,

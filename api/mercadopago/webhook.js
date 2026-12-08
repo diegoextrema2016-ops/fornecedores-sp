@@ -72,7 +72,11 @@ export default async function handler(req, res) {
       destino,
       method: 'PATCH',
       prefer: 'return=minimal',
-      corpo: { mp_payment_id: String(pagamento.id), mp_status: String(pagamento.status || '') },
+      corpo: {
+        mp_payment_id: String(pagamento.id),
+        mp_status: String(pagamento.status || ''),
+        mp_status_detail: String(pagamento.status_detail || '').slice(0, 80),
+      },
     });
 
     const plano = planoOferecido(linha.plan);

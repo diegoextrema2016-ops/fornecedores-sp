@@ -14,13 +14,13 @@ import {
 import { planosMainHtml, guiasIndexMainHtml, guiaMainHtml, guiaPorSlug, REGIAO_TEXTO, regiaoPrep } from './conteudo.js';
 import { icon as svg, iconeDaCategoria } from './visual.js';
 import { validaContato, erroDeContato, LIMITES_CONTATO } from './contato.js';
-import { avisoDoRetorno } from './pagamento.js';
+import { avisoDoRetorno, avisoDaRecusa } from './pagamento.js';
 import { rastreamentoNesteSite } from './rastreamento.js';
 
 // Planos, índice de guias e guias: o mesmo conteúdo que o build gera em HTML (js/conteudo.js).
 export function plansPage(query) {
   // Volta do checkout sem aprovação (?pagamento=recusado): avisa antes dos planos.
-  const aviso = avisoDoRetorno(query?.get('pagamento') === 'recusado' ? 'recusado' : '');
+  const aviso = query?.get('pagamento') === 'recusado' ? avisoDaRecusa(query.get('motivo') || '') : avisoDoRetorno('');
   return {
     title: 'Planos de acesso aos contatos | Fornecedores de SP',
     description: 'Conheça os planos do Fornecedores de SP e tenha acesso ao WhatsApp, Instagram e endereço dos fornecedores de São Paulo.',
