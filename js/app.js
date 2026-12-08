@@ -18,6 +18,7 @@ import { iniciaRastreamento, paginaVista } from './rastreamento.js';
 import { iniciaAvisosNoSite } from './avisos.js';
 import { mostraAvisoDeCookies } from './consentimento.js';
 import { mountCronometroTeste } from './cronometro-teste.js';
+import { iniciaGrupoVip } from './grupo-vip.js';
 
 // Páginas que não devem aparecer no Google (também marcadas no HTML gerado pelo build).
 const NOINDEX_PATH = /^\/(admin|login|registro|cadastro|favoritos|sair|conta|esqueci-senha|redefinir-senha|reenviar-confirmacao)(\/|$)/;
@@ -345,6 +346,8 @@ iniciaAvisosNoSite();
 // Meta Pixel: só carrega com ID configurado e consentimento (ver js/rastreamento.js).
 iniciaRastreamento();
 mostraAvisoDeCookies();
+// Widget lateral do Grupo VIP no WhatsApp (fica oculto enquanto SITE.grupoVipUrl estiver vazio).
+iniciaGrupoVip();
 // Cronômetro da conta de teste (canto inferior esquerdo, pode abrir/fechar).
 mountCronometroTeste({ aoExpirar: () => renderLocal() });
 render();

@@ -1112,3 +1112,49 @@ html { background: var(--papel-2); }
 /* Enquanto o aviso de cookies está na tela, o cronômetro fica escondido: o aviso cobre a faixa de baixo. */
 body:has(> .aviso-cookies) .cronometro-teste { display: none; }
 .cronometro-teste.is-fechado .cronometro-rotulo, .cronometro-teste.is-fechado .cronometro-assinar { display: none; }
+
+/* ---------- Widget lateral do Grupo VIP (WhatsApp) ---------- */
+.gvip { position: fixed; right: 0; top: 50%; z-index: 80; transform: translateY(-50%); animation: gvip-entrada .6s cubic-bezier(.2, .8, .2, 1) .8s both; }
+.gvip__aba {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  width: 46px; padding: 14px 0 12px;
+  background: var(--ink); color: var(--on-ink);
+  border-radius: 14px 0 0 14px;
+  box-shadow: 0 14px 30px -12px rgba(11, 16, 32, .55);
+  text-decoration: none; transition: background .2s ease, transform .2s ease;
+}
+.gvip__aba:hover { background: var(--ink-3); text-decoration: none; transform: translateX(-3px); }
+.gvip__aba:focus-visible, .gvip__fechar:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.gvip__texto {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font-family: var(--font-display); font-weight: 800; font-size: .74rem; letter-spacing: .14em;
+  color: #fff; white-space: nowrap;
+}
+.gvip__ico {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--whatsapp); box-shadow: 0 6px 14px -6px rgba(37, 211, 102, .8);
+  animation: gvip-pulso 3s ease-out 2s 3;
+}
+.gvip__fechar {
+  position: absolute; top: -12px; left: -12px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0;
+  background: #fff; color: var(--text-2); border: 1px solid var(--border-strong);
+  box-shadow: 0 4px 10px -4px rgba(11, 16, 32, .35);
+  font-size: 1rem; line-height: 1; cursor: pointer;
+}
+.gvip__fechar:hover { color: var(--text); border-color: var(--text-2); }
+@keyframes gvip-entrada { from { transform: translate(110%, -50%); opacity: 0; } to { transform: translate(0, -50%); opacity: 1; } }
+@keyframes gvip-pulso { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); } }
+@media (max-width: 640px) {
+  .gvip { top: 62%; }
+  .gvip__aba { width: 36px; padding: 10px 0 9px; gap: 9px; border-radius: 12px 0 0 12px; }
+  .gvip__texto { font-size: .64rem; letter-spacing: .12em; }
+  .gvip__ico { width: 24px; height: 24px; }
+  .gvip__ico svg { width: 15px; height: 15px; }
+  .gvip__fechar { width: 22px; height: 22px; top: -10px; left: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gvip, .gvip__ico { animation: none; }
+  .gvip__aba, .gvip__aba:hover { transition: none; transform: none; }
+}

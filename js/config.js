@@ -14,6 +14,8 @@ export const SITE = {
     'Olá! Encontrei o fornecedor no Fornecedores de SP e gostaria de mais informações.',
   // Opcional: chave da Google Maps Embed API. Deixe vazio para usar apenas links do Google Maps (sem chave).
   googleMapsApiKey: 'AIzaSyDlw-gg-zqtvYWyTneMFSt8-h1pEjIDEag',
+  // Link de convite do Grupo VIP no WhatsApp (https://chat.whatsapp.com/...). Vazio = o widget lateral não aparece.
+  grupoVipUrl: 'https://chat.whatsapp.com/BoVvknMKmE42OpsDI4TYZp',
   pageSize: 12,
 };
 
