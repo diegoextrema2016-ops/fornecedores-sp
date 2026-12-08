@@ -1173,7 +1173,7 @@ body:has(> .aviso-cookies) .cronometro-teste { display: none; }
 @keyframes gvip-entrada { from { transform: translate(110%, -50%); opacity: 0; } to { transform: translate(0, -50%); opacity: 1; } }
 @keyframes gvip-pulso { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); } 70%, 100% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); } }
 @media (max-width: 640px) {
-  .gvip { top: 62%; }
+  .gvip { top: 54%; }
   .gvip__aba { width: 36px; padding: 10px 0 9px; gap: 9px; border-radius: 12px 0 0 12px; }
   .gvip__texto { font-size: .64rem; letter-spacing: .12em; }
   .gvip__ico { width: 24px; height: 24px; }

@@ -54,5 +54,5 @@ test('o link configurado do grupo é um convite válido do WhatsApp (vazio = wid
 
 test('o widget respeita a preferência de movimento reduzido e tem ajuste para celular', () => {
   assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\.gvip, \.gvip__ico, \.gvip__painel \{ animation: none; \}/);
-  assert.match(css, /@media \(max-width: 640px\) \{\s*\.gvip \{ top: 62%; \}/);
+  assert.match(css, /@media \(max-width: 640px\) \{\s*\.gvip \{ top: 54%; \}/);
 });
