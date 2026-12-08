@@ -79,9 +79,9 @@ export function adminLayout(active, title, body) {
         ${link('/admin/regioes', 'regions', 'Bairros e cidades', 'map')}
         <span class="admin-group">Financeiro e acesso</span>
         ${link('/admin/pagamentos', 'payments', 'Pagamentos', 'wallet')}
+        ${link('/admin/usuarios', 'users', 'Usuários', 'users')}
         ${link('/admin/testes', 'tests', 'Contas de teste', 'spark')}
         ${link('/admin/notificacoes', 'notifications', 'Notificações', 'bell')}
-        ${link('/admin/usuarios', 'users', 'Usuários', 'users')}
         ${link('/admin/migracao', 'backup', 'Backup e migração', 'tag')}
         <a class="admin-exit" href="/sair">${ico('logout', 18)}<span>Sair</span></a>
       </aside>      </aside>
