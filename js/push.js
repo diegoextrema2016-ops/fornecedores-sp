@@ -33,9 +33,14 @@ export const nomeDoAparelho = () => `${NOME_PLATAFORMA[plataformaDoAparelho()]} 
 
 // Mensagem clara para o que impede a ativação neste aparelho (ou null se pode ativar).
 export function motivoSemAtivacao() {
-  if (!suportaPush()) return 'Este navegador não recebe notificações. No iPhone, use o Safari.';
+  // No iPhone, as notificações só funcionam quando o site é aberto pelo ícone da Tela de Início.
   if (ehIphone() && !ehAppInstalado()) {
-    return 'No iPhone, adicione o site à Tela de Início e abra por lá. Depois, ative as notificações.';
+    return 'No iPhone, abra o site pelo ícone da Tela de Início (não pelo Safari). Se ele não estiver lá, adicione-o pelo botão Compartilhar do Safari.';
+  }
+  if (!suportaPush()) {
+    return ehIphone()
+      ? 'Seu iPhone precisa estar com iOS 16.4 ou mais novo para receber notificações do site.'
+      : 'Este navegador não recebe notificações. Use o Chrome ou o Edge no computador.';
   }
   return null;
 }
@@ -47,13 +52,33 @@ async function tokenDeAdmin() {
   return token;
 }
 
+// Formato "compat" do Firebase: os módulos separados (app e messaging) carregam cópias diferentes do
+// registro de serviços e o envio do token falha com "Service installations is not available".
+const SCRIPTS_FIREBASE = [`${CDN}/firebase-app-compat.js`, `${CDN}/firebase-messaging-compat.js`];
+let firebaseCarregando = null;
+
+function carregaScript(src) {
+  return new Promise((ok, falha) => {
+    if (document.querySelector(`script[src="${src}"]`)) return ok();
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = ok;
+    script.onerror = () => falha(new Error('Não foi possível carregar o serviço de notificações. Verifique a conexão e tente de novo.'));
+    document.head.appendChild(script);
+  });
+}
+
+function carregaFirebase() {
+  return (firebaseCarregando ||= Promise.all(SCRIPTS_FIREBASE.map(carregaScript))
+    .then(() => window.firebase)
+    .catch((err) => { firebaseCarregando = null; throw err; }));
+}
+
 async function carregaMessaging() {
-  const { initializeApp, getApps } = await import(`${CDN}/app/+esm`);
-  const { getMessaging } = await import(`${CDN}/messaging/+esm`);
-  const existente = getApps().find((a) => a.name === NOME_APP);
+  const fb = await carregaFirebase();
   const { vapidKey, ...config } = FIREBASE;
-  const app = existente || initializeApp(config, NOME_APP);
-  return { app, getMessaging, vapidKey };
+  const app = fb.apps.find((a) => a.name === NOME_APP) || fb.initializeApp(config, NOME_APP);
+  return { messaging: fb.messaging(app), vapidKey };
 }
 
 // Ativa o aviso neste aparelho: pede permissão (precisa de toque), registra o service worker e grava o token no servidor.
@@ -64,9 +89,8 @@ export async function ativarNesteAparelho() {
   if (permissao !== 'granted') throw new Error('Permissão negada. Libere as notificações nos ajustes do aparelho e tente de novo.');
 
   const registro = await navigator.serviceWorker.register('/firebase-messaging-sw.js', { scope: '/' });
-  const { app, getMessaging, vapidKey } = await carregaMessaging();
-  const { getToken } = await import(`${CDN}/messaging/+esm`);
-  const token = await getToken(getMessaging(app), { vapidKey, serviceWorkerRegistration: registro });
+  const { messaging, vapidKey } = await carregaMessaging();
+  const token = await messaging.getToken({ vapidKey, serviceWorkerRegistration: registro });
   if (!token) throw new Error('Não foi possível obter o endereço deste aparelho. Tente de novo.');
 
   const r = await fetch('/api/push/registrar', {
@@ -76,14 +100,13 @@ export async function ativarNesteAparelho() {
   });
   const dados = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(dados.error || 'Não foi possível ativar as notificações agora.');
-  escutaAvisosAbertos(app, getMessaging);
+  escutaAvisosAbertos(messaging);
   return true;
 }
 
 // Com o painel aberto, o aviso chega como mensagem na tela (o navegador não mostra sozinho nesse caso).
-async function escutaAvisosAbertos(app, getMessaging) {
-  const { onMessage } = await import(`${CDN}/messaging/+esm`);
-  onMessage(getMessaging(app), (mensagem) => {
+function escutaAvisosAbertos(messaging) {
+  messaging.onMessage((mensagem) => {
     const titulo = mensagem.notification?.title || 'Novo aviso';
     const corpo = mensagem.notification?.body || '';
     toast(corpo ? `${titulo} ${corpo}` : titulo, 'info');
@@ -94,8 +117,8 @@ async function escutaAvisosAbertos(app, getMessaging) {
 export async function escutaSePermitido() {
   if (!suportaPush() || Notification.permission !== 'granted' || motivoSemAtivacao()) return;
   try {
-    const { app, getMessaging } = await carregaMessaging();
-    await escutaAvisosAbertos(app, getMessaging);
+    const { messaging } = await carregaMessaging();
+    escutaAvisosAbertos(messaging);
   } catch (err) {
     console.warn('avisos: escuta indisponível', err?.message);
   }
