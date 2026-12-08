@@ -21,7 +21,9 @@ export const APP_MODULES = ['access', 'api', 'app', 'assinatura', 'auth-return',
   'descricao', 'extract', 'forms', 'imagens', 'mapping', 'nav', 'pagamento', 'pages-account', 'pages-auth',
   'pages-public', 'paywall', 'rastreamento', 'consentimento', 'cronometro-teste', 'grupo-vip', 'retorno', 'search', 'store', 'ui', 'utils', 'visual'];
 const SUPABASE_HOST = (() => { try { return new URL(SUPABASE.url).origin; } catch { return ''; } })();
-export const SHARED_HEAD_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+export const SHARED_HEAD_LINKS = `<link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   ${SUPABASE_HOST ? `<link rel="preconnect" href="${SUPABASE_HOST}" crossorigin>` : ''}
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

@@ -103,6 +103,10 @@ async function main() {
   for (const dir of ['css', 'js', 'img']) {
     if (existsSync(join(ROOT, dir))) await cp(join(ROOT, dir), join(OUT, dir), { recursive: true });
   }
+  // Arquivos da raiz do PWA (manifest; o service worker de notificações entra aqui quando existir).
+  for (const arquivo of ['manifest.webmanifest', 'sw.js', 'firebase-messaging-sw.js']) {
+    if (existsSync(join(ROOT, 'pwa', arquivo))) await cp(join(ROOT, 'pwa', arquivo), join(OUT, arquivo));
+  }
   // Landing de apresentação: é a página inicial do domínio (/). A home completa fica em /site.
   await mkdir(join(OUT, 'apresentacao'), { recursive: true });
   await cp(join(ROOT, 'apresentacao', 'landing.css'), join(OUT, 'apresentacao', 'landing.css'));

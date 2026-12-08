@@ -1186,3 +1186,9 @@ body:has(> .aviso-cookies) .cronometro-teste { display: none; }
   .gvip, .gvip__ico, .gvip__painel { animation: none; }
   .gvip__aba, .gvip__aba:hover { transition: none; transform: none; }
 }
+
+/* Painel: listas de aparelhos e de avisos enviados (notificações push do administrador). */
+.push-lista { list-style: none; margin: 0; padding: 0; }
+.push-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line, #e4e6ec); }
+.push-lista li:first-child { border-top: 0; }
+.push-lista .actions { display: flex; gap: 8px; flex-wrap: wrap; }

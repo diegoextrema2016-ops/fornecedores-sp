@@ -34,6 +34,18 @@ export const SUPABASE = {
 // Meta Pixel (rastreamento de anúncios). Vazio = nada é carregado. Preencha só com o ID numérico do Pixel.
 export const META = { pixelId: '1825652548675496' };
 
+// Firebase Cloud Messaging (avisos push para o administrador). São identificadores públicos do app Web:
+// seguros no navegador. Quem protege o envio é o servidor (conta de serviço, só na Vercel).
+export const FIREBASE = {
+  apiKey: 'AIzaSyB4sdCCjgvetonCNnAE66UfYSkCGjEyQOw',
+  authDomain: 'fornecedores-sp.firebaseapp.com',
+  projectId: 'fornecedores-sp',
+  storageBucket: 'fornecedores-sp.firebasestorage.app',
+  messagingSenderId: '182620263728',
+  appId: '1:182620263728:web:d2230c13dafb9e8023e4f5',
+  vapidKey: 'BIi0sdwq7bJ957pib-BBjD_pBuethqfuPkm7xIxhLkcSG8mAYRRZ1hf2pOujf5w8-sLPvNtuvNDhBD8jy9ohNcE',
+};
+
 export const PLANS = [
   {
     id: 'mensal',

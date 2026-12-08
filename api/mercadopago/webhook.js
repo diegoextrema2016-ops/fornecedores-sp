@@ -4,6 +4,7 @@ import { planoOferecido, pagamentoAprovadoValido, novoVencimento, pagamentoDesfe
 import { destinoDoServidor, assinaturaMercadoPagoValida, buscarPagamento, supabaseServico } from '../../servidor/mercadopago.js';
 import { META } from '../../js/config.js';
 import { montaEvento, enviaParaMeta } from '../../servidor/meta-capi.js';
+import { avisaNovaAssinatura } from '../../servidor/push.js';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -100,6 +101,14 @@ export default async function handler(req, res) {
         payment_note: 'Mercado Pago: pagamento aprovado',
       },
     });
+    // Aviso ao administrador (push). Falha aqui não muda a resposta ao Mercado Pago: o acesso já foi liberado.
+    if (Array.isArray(ativadas) && ativadas.length) {
+      try {
+        await avisaNovaAssinatura({ linha, pagamento, plano, destino });
+      } catch (err) {
+        console.error('webhook: aviso push falhou', err?.message);
+      }
+    }
     // Compra confirmada: Purchase pelo servidor. Só se a tentativa teve consentimento e se não é prévia.
     // Ativação repetida não entra aqui (o filtro status=eq.pending já não acha a linha).
     if (Array.isArray(ativadas) && ativadas.length && linha.event_consent && linha.event_id && !destino.sandbox) {

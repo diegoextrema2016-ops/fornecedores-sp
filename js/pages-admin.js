@@ -12,6 +12,7 @@ import { sb, api } from './api.js';
 import { parseCsv, planImport, applyImport } from './import.js';
 import { paginate, normalize, temSubcategoria, subcategoriasDoFornecedor } from './search.js';
 import { readLocalBackup, parseBackup, importBackup } from './backup.js';
+import { motivoSemAtivacao, ativarNesteAparelho, estadoPush, mudaAparelho, enviaTeste, escutaSePermitido, suportaPush } from './push.js';
 
 const catName = (slug) => store.categories.get(String(slug))?.name || slug;
 const regName = (slug) => store.regions.get(String(slug))?.name || slug;
@@ -79,6 +80,7 @@ export function adminLayout(active, title, body) {
         <span class="admin-group">Financeiro e acesso</span>
         ${link('/admin/pagamentos', 'payments', 'Pagamentos', 'wallet')}
         ${link('/admin/testes', 'tests', 'Contas de teste', 'spark')}
+        ${link('/admin/notificacoes', 'notifications', 'Notificações', 'bell')}
         ${link('/admin/usuarios', 'users', 'Usuários', 'users')}
         ${link('/admin/migracao', 'backup', 'Backup e migração', 'tag')}
         <a class="admin-exit" href="/sair">${ico('logout', 18)}<span>Sair</span></a>
@@ -1151,6 +1153,121 @@ export function mountAdminTestes(root) {
       botao.disabled = false;
     }
   });
+}
+
+// ---------- Notificações (avisos no celular do administrador) ----------
+const TIPO_AVISO = { nova: 'Nova assinatura', renovacao: 'Renovação', teste: 'Teste' };
+const ERRO_APARELHO = { UNREGISTERED: 'o aparelho não aceita mais avisos (reative neste aparelho)', NOT_FOUND: 'o aparelho não aceita mais avisos' };
+const dataAviso = (iso) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
+
+export function adminNotificacoes() {
+  return adminLayout('notifications', 'Notificações', `
+    <p class="muted">Você recebe um aviso no celular toda vez que uma assinatura é aprovada. No iPhone, o site precisa estar na Tela de Início.</p>
+    <section class="card" id="push-aparelho">
+      <h2>Este aparelho</h2>
+      <div id="push-situacao" role="status"></div>
+      <p><button class="btn btn-primary" type="button" data-push="ativar">Ativar notificações neste aparelho</button></p>
+    </section>
+    <section class="card">
+      <h2>Aparelhos que recebem o aviso</h2>
+      <div id="push-aparelhos"><p class="muted">Carregando…</p></div>
+    </section>
+    <section class="card">
+      <h2>Enviar teste</h2>
+      <p class="muted small">Envia um aviso de teste para os aparelhos ativos, para conferir a configuração.</p>
+      <div id="push-config"></div>
+      <p><button class="btn" type="button" data-push="teste">Enviar aviso de teste</button></p>
+    </section>
+    <section class="card">
+      <h2>Últimos avisos</h2>
+      <div id="push-envios"><p class="muted">Carregando…</p></div>
+    </section>`);
+}
+
+function situacaoDeste(root) {
+  const motivo = motivoSemAtivacao();
+  const saida = root.querySelector('#push-situacao');
+  const botao = root.querySelector('[data-push="ativar"]');
+  if (motivo) {
+    saida.innerHTML = `<div class="notice"><p>${e(motivo)}</p></div>`;
+    botao.disabled = true;
+    return;
+  }
+  const permissao = suportaPush() ? Notification.permission : 'unsupported';
+  const texto = { granted: 'Permissão concedida neste aparelho.', denied: 'Permissão negada. Libere as notificações nos ajustes do aparelho.' }[permissao]
+    || 'Ainda não ativado neste aparelho.';
+  saida.innerHTML = `<p class="muted small">${e(texto)}</p>`;
+  botao.disabled = false;
+}
+
+function desenhaPainelPush(root, dados) {
+  const configBox = root.querySelector('#push-config');
+  configBox.innerHTML = dados.configurado ? '' : `<div class="notice"><p>O servidor ainda não tem a conta de serviço do Firebase. Os avisos ficam desligados até ela ser cadastrada na Vercel.</p></div>`;
+  root.querySelector('[data-push="teste"]').disabled = !dados.configurado;
+
+  const aparelhos = root.querySelector('#push-aparelhos');
+  aparelhos.innerHTML = dados.dispositivos.length ? `<ul class="push-lista">${dados.dispositivos.map((d) => {
+    const erro = d.ultimo_erro ? ` · erro: ${e(ERRO_APARELHO[d.ultimo_erro] || 'falha no último envio')}` : '';
+    const ultimo = d.ultimo_envio_em ? ` · último aviso ${e(dataAviso(d.ultimo_envio_em))}` : '';
+    return `<li>
+      <div><strong>${e(d.nome || 'Aparelho')}</strong><br><span class="muted small">${d.ativo ? 'Ativo' : 'Desativado'}${ultimo}${erro}</span></div>
+      <div class="actions">
+        <button class="btn btn-sm" type="button" data-aparelho="${e(d.id)}" data-acao="${d.ativo ? 'desativar' : 'ativar'}">${d.ativo ? 'Desativar' : 'Ativar'}</button>
+        <button class="btn btn-sm" type="button" data-aparelho="${e(d.id)}" data-acao="remover">Remover</button>
+      </div>
+    </li>`;
+  }).join('')}</ul>` : '<p class="muted">Nenhum aparelho registrado ainda.</p>';
+
+  const envios = root.querySelector('#push-envios');
+  envios.innerHTML = dados.envios.length ? `<ul class="push-lista">${dados.envios.map((v) => `<li>
+      <div><strong>${e(TIPO_AVISO[v.tipo] || v.tipo)}</strong><br><span class="muted small">${e(v.titulo)}</span></div>
+      <div class="muted small">${e(dataAviso(v.criado_em))}<br>${v.entregues} de ${v.dispositivos} entregues${v.falhas ? ` · ${v.falhas} falha(s)` : ''}</div>
+    </li>`).join('')}</ul>` : '<p class="muted">Nenhum aviso enviado ainda.</p>';
+}
+
+export function mountAdminNotificacoes(root) {
+  situacaoDeste(root);
+  const carrega = async () => {
+    try {
+      desenhaPainelPush(root, await estadoPush());
+    } catch (err) {
+      toast(err.message || 'Não foi possível carregar as notificações.', 'error');
+    }
+  };
+  root.addEventListener('click', async (ev) => {
+    const ativar = ev.target.closest('[data-push="ativar"]');
+    const teste = ev.target.closest('[data-push="teste"]');
+    const aparelho = ev.target.closest('[data-aparelho]');
+    try {
+      if (ativar) {
+        ativar.disabled = true;
+        await ativarNesteAparelho();
+        toast('Notificações ativadas neste aparelho.', 'info');
+        situacaoDeste(root);
+        await carrega();
+      } else if (teste) {
+        teste.disabled = true;
+        const r = await enviaTeste();
+        toast(`Teste enviado: ${r.entregues} de ${r.dispositivos} aparelho(s).`, 'info');
+        await carrega();
+      } else if (aparelho) {
+        const acao = aparelho.dataset.acao;
+        if (acao === 'remover') {
+          const ok = await confirmDialog({ title: 'Remover aparelho?', text: 'Ele deixa de receber os avisos. Para voltar a receber, ative de novo neste aparelho.', confirmLabel: 'Remover', danger: true });
+          if (!ok) return;
+        }
+        await mudaAparelho(aparelho.dataset.aparelho, acao);
+        await carrega();
+      }
+    } catch (err) {
+      toast(err.message || 'Não foi possível concluir.', 'error');
+    } finally {
+      if (ativar) ativar.disabled = false;
+      if (teste) teste.disabled = false;
+    }
+  });
+  carrega();
+  escutaSePermitido();
 }
 
 // ---------- Backup e migração ----------
