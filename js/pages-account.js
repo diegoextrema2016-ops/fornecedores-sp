@@ -48,7 +48,10 @@ export function loginPage() {
         if (!email.trim()) return showErrors(form, { email: 'Informe seu e-mail.' });
         if (!password) return showErrors(form, { password: 'Informe sua senha.' });
         const button = form.querySelector('button[type="submit"]');
+        // Mostra que o clique foi recebido: o botão muda o texto e fica bloqueado até a resposta.
         button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        button.textContent = 'Entrando…';
         try {
           await store.auth.signIn(email, password);
           await store.refresh();
@@ -61,6 +64,8 @@ export function loginPage() {
           showErrors(form, { password: err.message });
         } finally {
           button.disabled = false;
+          button.removeAttribute('aria-busy');
+          button.textContent = 'Entrar';
         }
       });
     },

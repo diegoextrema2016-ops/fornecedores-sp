@@ -275,7 +275,7 @@ create policy "favorites_own" on public.favorites
 
 -- ---------- Storage (imagens de logos e fotos) ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('supplier-images', 'supplier-images', true, 512000, array['image/jpeg', 'image/png', 'image/webp'])
+values ('supplier-images', 'supplier-images', false, 512000, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do nothing;
 
 -- Leitura pública; upload só autenticado, dentro de uma pasta com o próprio id do usuário.

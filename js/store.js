@@ -256,9 +256,8 @@ async function saveSupplier(data, { asAdmin = false, checkDuplicates = false } =
   if (checkDuplicates && (igKey || waKey)) {
     const dup = await api.findDuplicate({ instagram: igKey, whatsapp: waKey, excludeId: existing ? id : null });
     if (dup) {
-      const motivo = dup.field === 'instagram' ? 'este Instagram' : 'este WhatsApp';
-      // Não revela o nome de outro fornecedor (evita descobrir cadastros alheios por tentativa e erro).
-      throw new Error(`Fornecedor duplicado: ${motivo} já está cadastrado. Confira os dados ou entre em contato com a administração.`);
+      // Mensagem genérica: não revela se bateu Instagram ou WhatsApp, nem o nome de outro fornecedor.
+      throw new Error('Não foi possível concluir este cadastro com os dados informados. Confira o Instagram e o WhatsApp ou entre em contato com a administração.');
     }
   }
   const categoryId = categoryIdBySlug(merged.category);

@@ -6,6 +6,7 @@
 import { SUPABASE } from '../../js/config.js';
 
 const SLUG = /^[a-z0-9-]{1,120}$/;
+const ORIGEM_SITE = 'https://fornecedoresdesp.com.br';
 
 async function existeFornecedor(slug) {
   try {
@@ -34,7 +35,8 @@ export default async function handler(req, res) {
     return res.status(405).end();
   }
   const slug = String(req.query?.slug || '');
-  const origem = `https://${req.headers.host}`;
+  // Origem fixa: nunca montada a partir do header Host (que o cliente controla).
+  const origem = ORIGEM_SITE;
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
 

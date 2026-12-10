@@ -24,7 +24,10 @@ export function montaEvento({ nome, eventId, valor, nomeProduto, url, usuarioId,
 
 // Envia um evento à Meta. Sem token configurado, não envia nada. Nunca lança erro: o pagamento não pode depender disso.
 export async function enviaParaMeta(evento, { token, pixelId }) {
-  if (!token || !pixelId) return false;
+  if (!token || !pixelId) {
+    console.error('meta-capi: sem token ou pixel configurado', evento.event_name);
+    return false;
+  }
   try {
     const r = await fetch(`https://graph.facebook.com/${VERSAO_GRAPH}/${pixelId}/events`, {
       method: 'POST',
@@ -32,7 +35,13 @@ export async function enviaParaMeta(evento, { token, pixelId }) {
       body: JSON.stringify({ data: [evento], access_token: token }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    if (!r.ok) console.error('meta-capi: envio recusado', evento.event_name, r.status);
+    // Registro sem dado pessoal e sem o token: evento, status da Meta, quantos chegaram e o rastreio da Meta.
+    const corpo = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      console.error('meta-capi: envio recusado', evento.event_name, r.status, corpo?.error?.message || '');
+    } else {
+      console.log('meta-capi: envio aceito', evento.event_name, r.status, 'recebidos', corpo?.events_received ?? '?', 'rastreio', corpo?.fbtrace_id || '');
+    }
     return r.ok;
   } catch (err) {
     console.error('meta-capi: falha no envio', evento.event_name, err?.name || '');
