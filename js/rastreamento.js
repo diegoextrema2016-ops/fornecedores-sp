@@ -97,8 +97,9 @@ export function eventosDaPagina(caminho) {
 }
 
 // Identificador aleatório para cada tentativa de compra. Não deriva de nenhum dado do banco.
+// Sem hífens: o servidor (servidor/meta-capi.js, eventIdValido) aceita só 16 a 64 caracteres hexadecimais.
 export function novoIdentificador(cripto = globalThis.crypto) {
-  if (cripto?.randomUUID) return cripto.randomUUID();
+  if (cripto?.randomUUID) return cripto.randomUUID().replace(/-/g, '');
   const bytes = new Uint8Array(16);
   cripto.getRandomValues(bytes);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
