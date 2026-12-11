@@ -6,7 +6,7 @@ import { registroConcluido } from './rastreamento.js';
 import { go } from './nav.js';
 import { validateUser, escapeHtml as e } from './utils.js';
 import { toast, breadcrumbs, fieldError } from './ui.js';
-import { authFrameHtml } from './visual.js';
+import { authFrameHtml, authCartaoHtml, campoHtml } from './visual.js';
 import { supplierFormHtml, checkSupplierForm, readImages, LIMITS } from './forms.js';
 import { guardaDestino, leDestino, limpaDestino, destinoDepoisDoLogin } from './retorno.js';
 
@@ -20,27 +20,40 @@ function showErrors(form, errors) {
   }
 }
 
+// Botão "Mostrar" dos campos de senha: alterna entre oculto e visível, sem enviar nada.
+function ligaMostrarSenha(root) {
+  root.querySelectorAll('[data-olho]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const campo = botao.parentElement.querySelector('input');
+      const mostrar = campo.type === 'password';
+      campo.type = mostrar ? 'text' : 'password';
+      botao.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+      botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+    });
+  });
+}
+
 export function loginPage() {
   return {
     title: `Entrar | ${SITE.shortName}`,
     description: 'Acesse sua conta no Fornecedores de SP.',
     html: `
     ${breadcrumbs([{ label: 'Início', href: '/site' }, { label: 'Entrar' }])}
-    ${authFrameHtml({
-      eyebrow: 'Área do cliente',
+    ${authCartaoHtml({
+      aba: 'entrar',
       title: 'Entrar na sua conta',
       lead: 'Acesse seus favoritos, o status do seu cadastro e a sua assinatura.',
       id: 'login-area',
       corpo: `
       <form class="form" id="login-form" novalidate>
-        <div class="field"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="email"><span class="field-error" id="err-email" role="alert"></span></div>
-        <div class="field"><label for="l-pass">Senha</label><input id="l-pass" name="password" type="password" required autocomplete="current-password"><span class="field-error" id="err-password" role="alert"></span></div>
+        ${campoHtml({ id: 'l-email', name: 'email', label: 'E-mail', type: 'email', icone: 'mail', auto: 'email' })}
+        ${campoHtml({ id: 'l-pass', name: 'password', label: 'Senha', type: 'password', icone: 'lock', auto: 'current-password', olho: true })}
+        <div class="auth-sub"><a href="/esqueci-senha">Esqueci minha senha</a></div>
         <button class="btn btn-primary btn-lg" type="submit">Entrar</button>
-        <p class="small muted"><a href="/esqueci-senha">Esqueci minha senha</a></p>
-        <p class="small muted">Ainda não tem conta? <a href="/registro">Criar conta</a></p>
       </form>`,
     })}`,
     mount: (root) => {
+      ligaMostrarSenha(root);
       const form = root.querySelector('#login-form');
       form.addEventListener('submit', async (ev) => {
         ev.preventDefault();
@@ -78,24 +91,25 @@ export function registerPage() {
     description: 'Crie sua conta para salvar fornecedores, assinar o acesso aos contatos e cadastrar sua loja.',
     html: `
     ${breadcrumbs([{ label: 'Início', href: '/site' }, { label: 'Criar conta' }])}
-    ${authFrameHtml({
-      eyebrow: 'Novo por aqui?',
+    ${authCartaoHtml({
+      aba: 'criar',
       title: 'Criar sua conta',
       lead: 'Uma conta libera seus favoritos e o acompanhamento do cadastro da sua loja.',
       id: 'register-area',
       corpo: `
       <form class="form" id="register-form" novalidate>
-        <div class="field"><label for="r-name">Nome</label><input id="r-name" name="name" required autocomplete="name"><span class="field-error" id="err-name" role="alert"></span></div>
-        <div class="field"><label for="r-email">E-mail</label><input id="r-email" name="email" type="email" required autocomplete="email"><span class="field-error" id="err-email" role="alert"></span></div>
-        <div class="field"><label for="r-pass">Senha (mínimo 8 caracteres)</label><input id="r-pass" name="password" type="password" required autocomplete="new-password"><span class="field-error" id="err-password" role="alert"></span></div>
-        <div class="field"><label for="r-conf">Confirmar senha</label><input id="r-conf" name="confirm" type="password" required autocomplete="new-password"><span class="field-error" id="err-confirm" role="alert"></span></div>
-        <div class="field"><label for="r-phone">Telefone ou WhatsApp (opcional)</label><input id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"><span class="field-error" id="err-phone" role="alert"></span></div>
-        <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
+        ${campoHtml({ id: 'r-name', name: 'name', label: 'Nome', icone: 'user', auto: 'name' })}
+        ${campoHtml({ id: 'r-email', name: 'email', label: 'E-mail', type: 'email', icone: 'mail', auto: 'email' })}
+        ${campoHtml({ id: 'r-pass', name: 'password', label: 'Senha (mínimo 8 caracteres)', type: 'password', icone: 'lock', auto: 'new-password', olho: true })}
+        ${campoHtml({ id: 'r-conf', name: 'confirm', label: 'Confirmar senha', type: 'password', icone: 'lock', auto: 'new-password' })}
+        ${campoHtml({ id: 'r-phone', name: 'phone', label: 'Telefone ou WhatsApp (opcional)', type: 'tel', icone: 'phone', auto: 'tel', required: false })}
         <label class="check-aviso"><input type="checkbox" name="news_opt_in"> <span>Quero receber avisos de novos fornecedores por e-mail e no site. Posso desativar quando quiser.</span></label>
+        <button class="btn btn-primary btn-lg" type="submit">Criar conta</button>
         <p class="small muted">Se marcar a caixinha de avisos, enviaremos um e-mail para você confirmar. Não use uma senha que você usa em outros sites.</p>
       </form>`,
     })}`,
     mount: (root) => {
+      ligaMostrarSenha(root);
       const form = root.querySelector('#register-form');
       form.addEventListener('submit', async (ev) => {
         ev.preventDefault();

@@ -192,3 +192,39 @@ export function authFrameHtml({ eyebrow = '', title, lead = '', corpo, id = '' }
     </aside>
   </section>`;
 }
+
+// Campo de formulário das telas de conta: ícone à esquerda, botão de mostrar senha opcional.
+// O name define o id da mensagem de erro (err-<name>), que o formulário já usa.
+export function campoHtml({ id, name, label, type = 'text', icone = 'user', auto = '', required = true, olho = false }) {
+  return `<div class="campo">
+    <label for="${esc(id)}">${esc(label)}</label>
+    <div class="campo-in${olho ? ' tem-olho' : ''}">
+      ${icon(icone, 18)}
+      <input id="${esc(id)}" name="${esc(name)}" type="${esc(type)}" autocomplete="${esc(auto)}"${required ? ' required' : ''}>
+      ${olho ? '<button class="campo-olho" type="button" data-olho aria-label="Mostrar senha">Mostrar</button>' : ''}
+    </div>
+    <span class="field-error" id="err-${esc(name)}" role="alert"></span>
+  </div>`;
+}
+
+// Cartão das telas Entrar e Criar conta: título, abas para trocar entre as duas e o formulário.
+export function authCartaoHtml({ aba = 'entrar', title, lead = '', corpo, id = '' }) {
+  const atual = (nome) => (aba === nome ? ' ativa' : '');
+  const pagina = (nome) => (aba === nome ? ' aria-current="page"' : '');
+  return `
+  <section class="auth-cena container">
+    <div class="auth-cartao">
+      <header class="auth-topo">
+        <span class="auth-selo">${icon('shield', 14)} Área do cliente</span>
+        <h1>${esc(title)}</h1>
+        ${lead ? `<p class="auth-lead">${esc(lead)}</p>` : ''}
+      </header>
+      <nav class="auth-abas" aria-label="Escolha uma opção">
+        <a class="auth-aba${atual('entrar')}" href="/login"${pagina('entrar')}>Entrar</a>
+        <a class="auth-aba${atual('criar')}" href="/registro"${pagina('criar')}>Criar conta</a>
+      </nav>
+      <div class="auth-corpo" ${id ? `id="${esc(id)}"` : ''}>${corpo}</div>
+    </div>
+    <p class="auth-nota">${icon('lock', 13)} Conexão segura</p>
+  </section>`;
+}
