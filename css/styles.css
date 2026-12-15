@@ -1304,3 +1304,52 @@ body:has(> .aviso-cookies) .cronometro-teste { display: none; }
   .hero-v2 .hero-mascote { max-width: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-v2 .hero-mascote { animation: none; } }
+
+/* ---------- Categorias: grade editorial, linhas finas e sem animações chamativas (escopo: .grid-categories) ---------- */
+.grid-categories {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0; background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+}
+.grid-categories > .category-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 1rem; height: auto;
+  padding: 1.35rem 1.4rem 1.25rem; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  border-radius: 0; background: #fff; box-shadow: none; transition: background-color .2s var(--ease);
+}
+.grid-categories > .category-card:nth-child(4n) { border-right: 0; }
+.grid-categories > .category-card:hover { transform: none; box-shadow: none; border-color: var(--border); background: var(--surface); }
+.grid-categories .category-icon {
+  width: 40px; height: 40px; border-radius: 10px; color: var(--text-2); background: var(--surface); box-shadow: none;
+}
+.grid-categories > .category-card:hover .category-icon { transform: none; background: #fff; color: var(--primary); }
+.grid-categories .category-body { gap: .3rem; padding-top: 0; }
+.grid-categories .category-body strong { font-size: 1rem; font-weight: 650; letter-spacing: -.01em; line-height: 1.3; }
+.grid-categories .category-desc { font-size: .85rem; color: var(--muted); -webkit-line-clamp: 2; }
+.grid-categories .category-count {
+  margin-top: .2rem; font-size: .8rem; font-weight: 500; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.grid-categories .category-go { top: 1.15rem; right: 1.15rem; opacity: 0; transform: none; color: var(--muted); }
+.grid-categories > .category-card:hover .category-go { opacity: 1; color: var(--text); }
+/* Primeira célula: destaque sóbrio em grafite, sem gradiente */
+.grid-categories > .category-card-top { background: var(--ink); color: #fff; }
+.grid-categories > .category-card-top:hover { background: var(--ink-3); }
+.grid-categories > .category-card-top strong { color: #fff; }
+.grid-categories > .category-card-top .category-desc { color: var(--on-ink-muted); }
+.grid-categories > .category-card-top .category-count { color: var(--on-ink); }
+.grid-categories > .category-card-top .category-icon { background: rgba(255, 255, 255, .1); color: #fff; }
+.grid-categories > .category-card-top .category-go { color: var(--on-ink-muted); }
+.grid-categories > .category-card-top:hover .category-go { color: #fff; }
+.grid-categories > .category-card-top:hover .category-icon { background: rgba(255, 255, 255, .16); color: #fff; }
+
+@media (max-width: 1100px) {
+  .grid-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-categories > .category-card:nth-child(4n) { border-right: 1px solid var(--border); }
+  .grid-categories > .category-card:nth-child(3n) { border-right: 0; }
+}
+@media (max-width: 720px) {
+  .grid-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-categories > .category-card, .grid-categories > .category-card:nth-child(n) { border-right: 1px solid var(--border); padding: 1.05rem 1rem; }
+  .grid-categories > .category-card:nth-child(2n) { border-right: 0; }
+  .grid-categories .category-desc { display: none; }
+  .grid-categories .category-go { display: none; }
+}
