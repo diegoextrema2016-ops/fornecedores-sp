@@ -161,6 +161,7 @@ async function comAnthropic(prompt) {
       temperature: 1,
       messages: [{ role: 'user', content: prompt }],
     }),
+    signal: AbortSignal.timeout(12000),
   });
   const json = await r.json().catch(() => ({}));
   if (!r.ok) {
@@ -202,11 +203,25 @@ export default async function handler(req, res) {
     };
     const prompt = corpo.tipo === 'palavras' ? promptPalavras(dados) : promptPara(dados);
 
-    const resultado = process.env.GROQ_API_KEY
-      ? await comGroq(prompt)
-      : process.env.GEMINI_API_KEY
-        ? await comGemini(prompt)
-        : await comAnthropic(prompt);
+    // Tenta os provedores configurados em ordem. Se um falhar (limite, indisponibilidade, chave ruim),
+    // passa para o próximo. Não tenta outro depois de 14 segundos, para caber no limite da função.
+    const provedores = [
+      process.env.GROQ_API_KEY && ['Groq', comGroq],
+      process.env.GEMINI_API_KEY && ['Gemini', comGemini],
+      process.env.ANTHROPIC_API_KEY && ['Anthropic', comAnthropic],
+    ].filter(Boolean);
+    const inicio = Date.now();
+    let resultado = { erro: MSG_IA_INDISPONIVEL };
+    for (const [i, [nome, provedor]] of provedores.entries()) {
+      if (i > 0 && Date.now() - inicio > 14000) break;
+      try {
+        resultado = await provedor(prompt);
+      } catch (err) {
+        console.error(`${nome} falhou`, err?.name, err?.message);
+        resultado = { erro: MSG_IA_INDISPONIVEL };
+      }
+      if (resultado.texto) break;
+    }
     if (resultado.erro) return res.status(502).json({ error: resultado.erro });
     return res.status(200).json({ texto: resultado.texto.slice(0, 600) });
   } catch (err) {
