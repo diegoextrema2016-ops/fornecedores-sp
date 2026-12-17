@@ -17,13 +17,13 @@ export const CORACAO_LIQUIDO = `<svg class="coracao-liquido" viewBox="0 0 24 24"
 const ESTILO = `
 .coracao-liquido { width: 18px; height: 18px; overflow: visible; display: block; }
 .coracao-liquido .cl-nivel { transform: translateY(24px); transition: transform .9s cubic-bezier(.3, 1.35, .5, 1); }
-.fav-btn.is-on .coracao-liquido .cl-nivel { transform: translateY(4px); }
+.is-on .coracao-liquido .cl-nivel { transform: translateY(4px); }
 .coracao-liquido .cl-inclina { transform-box: view-box; transform-origin: 12px 12px; }
 .coracao-liquido .cl-inclina.chacoalha { animation: cl-chacoalha 1.3s ease-out; }
 .coracao-liquido .cl-onda { animation: cl-onda 2.4s linear infinite; }
 .coracao-liquido .cl-agua { fill: #ff5470; }
 .coracao-liquido .cl-borda { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; transition: stroke .3s; }
-.fav-btn.is-on .coracao-liquido .cl-borda { stroke: #ff5470; }
+.is-on .coracao-liquido .cl-borda { stroke: #ff5470; }
 @keyframes cl-onda { to { transform: translateX(-15px); } }
 @keyframes cl-chacoalha {
   0% { transform: rotate(0); } 18% { transform: rotate(11deg); } 36% { transform: rotate(-8deg); }

@@ -13,6 +13,7 @@ import {
 } from './ui.js';
 import { planosMainHtml, guiasIndexMainHtml, guiaMainHtml, guiaPorSlug, REGIAO_TEXTO, regiaoPrep } from './conteudo.js';
 import { icon as svg, iconeDaCategoria } from './visual.js';
+import { CORACAO_LIQUIDO, animarCoracao } from './coracao-liquido.js';
 import { validaContato, erroDeContato, LIMITES_CONTATO } from './contato.js';
 import { avisoDoRetorno, avisoDaRecusa } from './pagamento.js';
 import { rastreamentoNesteSite } from './rastreamento.js';
@@ -674,7 +675,7 @@ export function supplierPage({ slug }) {
         ${unlocked && links.ig ? `<a class="btn btn-secondary" href="${e(links.ig)}" target="_blank" rel="noopener noreferrer">Ver Instagram</a>` : ''}
         ${unlocked && links.maps ? `<a class="btn btn-secondary" href="${e(links.maps)}" target="_blank" rel="noopener noreferrer">${icon.pin} Como chegar</a>` : ''}
         <button class="btn btn-ghost" type="button" data-action="share">Compartilhar</button>
-        <button class="btn btn-ghost ${fav ? 'is-on' : ''}" type="button" data-action="fav-profile" data-id="${e(s.id)}" aria-pressed="${fav}">${icon.heart} ${fav ? 'Salvo' : 'Favoritar'}</button>
+        <button class="btn btn-ghost ${fav ? 'is-on' : ''}" type="button" data-action="fav-profile" data-id="${e(s.id)}" aria-pressed="${fav}">${CORACAO_LIQUIDO} ${fav ? 'Salvo' : 'Favoritar'}</button>
       </div>
 
       <div class="profile-grid">
@@ -719,6 +720,7 @@ export function supplierPage({ slug }) {
         btn.classList.toggle('is-on', on);
         btn.setAttribute('aria-pressed', String(on));
         btn.lastChild.textContent = on ? ' Salvo' : ' Favoritar';
+        if (on) animarCoracao(btn);
         toast(on ? 'Salvo nos favoritos.' : 'Removido dos favoritos.');
       });
     },
