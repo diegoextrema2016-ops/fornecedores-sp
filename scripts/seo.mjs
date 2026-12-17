@@ -18,7 +18,7 @@ export const RESTRICTED_CATEGORY_SLUGS = ['vapers-e-acessorios'];
 // e os módulos que só ele usa (pages-admin, import, backup) ficam de fora: são baixados só pelo administrador.
 // tests/carga.test.mjs confere a lista contra os arquivos.
 export const APP_MODULES = ['access', 'api', 'app', 'assinatura', 'auth-return', 'avisos', 'config', 'contato', 'conteudo', 'data',
-  'descricao', 'extract', 'forms', 'imagens', 'mapping', 'nav', 'nav-pilula', 'pagamento', 'pages-account', 'pages-auth',
+  'descricao', 'extract', 'forms', 'imagens', 'mapping', 'nav', 'nav-pilula', 'coracao-liquido', 'pagamento', 'pages-account', 'pages-auth',
   'pages-public', 'paywall', 'rastreamento', 'consentimento', 'cronometro-teste', 'grupo-vip', 'retorno', 'search', 'store', 'ui', 'utils', 'visual'];
 const SUPABASE_HOST = (() => { try { return new URL(SUPABASE.url).origin; } catch { return ''; } })();
 export const SHARED_HEAD_LINKS = `<link rel="manifest" href="/manifest.webmanifest">

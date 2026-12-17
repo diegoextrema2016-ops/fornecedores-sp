@@ -5,6 +5,7 @@ import { canSeeContacts } from './access.js';
 import { store } from './store.js';
 import { subcategoriasDoFornecedor } from './search.js';
 import { icon as svg, iconeDaCategoria, headerHtml, footerHtml } from './visual.js';
+import { CORACAO_LIQUIDO } from './coracao-liquido.js';
 
 // Ícones de uso geral (mesmos nomes de antes; o desenho agora vem de js/visual.js).
 export const icon = {
@@ -167,7 +168,7 @@ export function supplierCard(s, { categoryName = '', regionName = '', favorite =
           ${s.verified ? `<span class="badge badge-verified">${icon.check} Verificado</span>` : ''}
           ${s.isDemo ? '<span class="badge badge-demo">Demonstração</span>' : ''}
         </div>
-        <button class="fav-btn ${favorite ? 'is-on' : ''}" type="button" data-action="fav" data-id="${e(s.id)}" aria-pressed="${favorite}" aria-label="${favorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}">${icon.heart}</button>
+        <button class="fav-btn ${favorite ? 'is-on' : ''}" type="button" data-action="fav" data-id="${e(s.id)}" aria-pressed="${favorite}" aria-label="${favorite ? 'Remover dos favoritos' : 'Salvar nos favoritos'}">${CORACAO_LIQUIDO}</button>
       </div>
     </div>
     <div class="sc-body">
