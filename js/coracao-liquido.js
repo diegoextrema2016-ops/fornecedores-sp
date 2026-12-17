@@ -28,10 +28,6 @@ const ESTILO = `
 @keyframes cl-chacoalha {
   0% { transform: rotate(0); } 18% { transform: rotate(11deg); } 36% { transform: rotate(-8deg); }
   54% { transform: rotate(5deg); } 72% { transform: rotate(-2.5deg); } 100% { transform: rotate(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .coracao-liquido .cl-onda, .coracao-liquido .cl-inclina.chacoalha { animation: none; }
-  .coracao-liquido .cl-nivel { transition: none; }
 }`;
 
 // Reinicia o chacoalho a cada clique em favoritar.
