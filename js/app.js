@@ -19,6 +19,7 @@ import { iniciaAvisosNoSite } from './avisos.js';
 import { mostraAvisoDeCookies } from './consentimento.js';
 import { mountCronometroTeste } from './cronometro-teste.js';
 import { iniciaGrupoVip } from './grupo-vip.js';
+import { iniciaPilulaNav } from './nav-pilula.js';
 
 // Páginas que não devem aparecer no Google (também marcadas no HTML gerado pelo build).
 const NOINDEX_PATH = /^\/(admin|login|registro|cadastro|favoritos|sair|conta|esqueci-senha|redefinir-senha|reenviar-confirmacao)(\/|$)/;
@@ -349,6 +350,7 @@ iniciaRastreamento();
 mostraAvisoDeCookies();
 // Widget lateral do Grupo VIP no WhatsApp (fica oculto enquanto SITE.grupoVipUrl estiver vazio).
 iniciaGrupoVip();
+iniciaPilulaNav();
 // Cronômetro da conta de teste (canto inferior esquerdo, pode abrir/fechar).
 mountCronometroTeste({ aoExpirar: () => renderLocal() });
 render();
